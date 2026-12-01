@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.AutomationTags;
 using Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations;
 using Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Pulls;
 using Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Tasks;
@@ -21,6 +22,11 @@ namespace Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item
         public global::Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.AutomationsRequestBuilder Automations
         {
             get => new global::Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.AutomationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The automationTags property</summary>
+        public global::Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.AutomationTags.AutomationTagsRequestBuilder AutomationTags
+        {
+            get => new global::Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.AutomationTags.AutomationTagsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The pulls property</summary>
         public global::Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Pulls.PullsRequestBuilder Pulls

@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Item.Revisions;
+using Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Item.Tags;
 using Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Item.Tasks;
 using Soenneker.GitHub.OpenApiClient.Models;
 using System.Collections.Generic;
@@ -24,6 +25,11 @@ namespace Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Item
         {
             get => new global::Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Item.Revisions.RevisionsRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The tags property</summary>
+        public global::Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Item.Tags.TagsRequestBuilder Tags
+        {
+            get => new global::Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Item.Tags.TagsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The tasks property</summary>
         public global::Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Item.Tasks.TasksRequestBuilder Tasks
         {
@@ -34,7 +40,7 @@ namespace Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithAutomationItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/agents/repos/{owner}/{repo}/automations/{automationId}", pathParameters)
+        public WithAutomationItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/agents/repos/{owner}/{repo}/automations/{automationId}{?is_tag_membership_included*}", pathParameters)
         {
         }
         /// <summary>
@@ -42,7 +48,7 @@ namespace Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithAutomationItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/agents/repos/{owner}/{repo}/automations/{automationId}", rawUrl)
+        public WithAutomationItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/agents/repos/{owner}/{repo}/automations/{automationId}{?is_tag_membership_included*}", rawUrl)
         {
         }
         /// <summary>
@@ -85,14 +91,19 @@ namespace Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsGetRepoAutomation400Response">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsGetRepoAutomation401Response">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsGetRepoAutomation403Response">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsGetRepoAutomation404Response">When receiving a 404 status code</exception>
+        /// <exception cref="global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsGetRepoAutomation408Response">When receiving a 408 status code</exception>
+        /// <exception cref="global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsGetRepoAutomation422Response">When receiving a 422 status code</exception>
+        /// <exception cref="global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsGetRepoAutomation429Response">When receiving a 429 status code</exception>
+        /// <exception cref="global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsGetRepoAutomation503Response">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsGetRepoAutomation200Response?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsGetRepoAutomation200Response?> GetAsync(Action<RequestConfiguration<global::Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Item.WithAutomationItemRequestBuilder.WithAutomationItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsGetRepoAutomation200Response> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsGetRepoAutomation200Response> GetAsync(Action<RequestConfiguration<global::Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Item.WithAutomationItemRequestBuilder.WithAutomationItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -100,7 +111,12 @@ namespace Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Item
             {
                 { "400", global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsGetRepoAutomation400Response.CreateFromDiscriminatorValue },
                 { "401", global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsGetRepoAutomation401Response.CreateFromDiscriminatorValue },
+                { "403", global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsGetRepoAutomation403Response.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsGetRepoAutomation404Response.CreateFromDiscriminatorValue },
+                { "408", global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsGetRepoAutomation408Response.CreateFromDiscriminatorValue },
+                { "422", global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsGetRepoAutomation422Response.CreateFromDiscriminatorValue },
+                { "429", global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsGetRepoAutomation429Response.CreateFromDiscriminatorValue },
+                { "503", global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsGetRepoAutomation503Response.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
@@ -166,11 +182,11 @@ namespace Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Item.WithAutomationItemRequestBuilder.WithAutomationItemRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Item.WithAutomationItemRequestBuilder.WithAutomationItemRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -208,6 +224,16 @@ namespace Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Item
         public global::Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Item.WithAutomationItemRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Item.WithAutomationItemRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// &gt; [!NOTE]&gt; This endpoint is in public preview and is subject to change.Fetches a repository automation by ID. The automation must be a personalautomation belonging to you or a shared automation.Shared automations are visible to anyone with read access to the repository.The `created_by` field identifies the creator and is distinct from the automation&apos;s`type`.GitHub App installation access tokens can access shared automations.The installation must belong to the repository owner and the token must have&quot;Agent tasks&quot; repository permissions (read). Personal automations require a user token.To call this endpoint, OAuth app tokens and personal access tokens (classic)need the `repo` scope.**Fine-grained access tokens for &quot;Get an automation&quot;**This endpoint works with the following fine-grained token types:* [GitHub App user access tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)* [GitHub App installation access tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app)* [Fine-grained personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)The fine-grained token must have the following permission set:* &quot;Agent tasks&quot; repository permissions (read)
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithAutomationItemRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Opt into tag membership fields: tag_ids, unavailable_tag_ids and tag_membership_version. Unavailable tag storage or policy returns an error, not an empty membership. Omit to preserve the legacy response.</summary>
+            [QueryParameter("is_tag_membership_included")]
+            public bool? IsTagMembershipIncluded { get; set; }
         }
     }
 }

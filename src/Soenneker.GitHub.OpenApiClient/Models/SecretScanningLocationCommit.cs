@@ -42,7 +42,7 @@ namespace Soenneker.GitHub.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>SHA-1 hash ID of the associated blob</summary>
+        /// <summary>Object ID of the associated blob</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BlobSha { get => _explicitNullValueBlobSha; set { _explicitNullValueBlobSha = value; AdditionalData?.Remove("blob_sha"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("blob_sha"); else _explicitNullProperties?.Remove("blob_sha"); } }
@@ -62,7 +62,7 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         public string BlobUrl { get => _explicitNullValueBlobUrl; set { _explicitNullValueBlobUrl = value; AdditionalData?.Remove("blob_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("blob_url"); else _explicitNullProperties?.Remove("blob_url"); } }
         private string _explicitNullValueBlobUrl = default!;
 #endif
-        /// <summary>SHA-1 hash ID of the associated commit</summary>
+        /// <summary>Object ID of the associated commit</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CommitSha { get => _explicitNullValueCommitSha; set { _explicitNullValueCommitSha = value; AdditionalData?.Remove("commit_sha"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("commit_sha"); else _explicitNullProperties?.Remove("commit_sha"); } }

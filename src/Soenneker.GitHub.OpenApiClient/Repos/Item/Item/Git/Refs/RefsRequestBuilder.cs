@@ -47,7 +47,7 @@ namespace Soenneker.GitHub.OpenApiClient.Repos.Item.Item.Git.Refs
         {
         }
         /// <summary>
-        /// Creates a reference for your repository. You are unable to create new references for empty repositories, even if the commit SHA-1 hash used exists. Empty repositories are repositories without branches.
+        /// Creates a reference for your repository. You are unable to create new references for empty repositories, even if the commit object ID used exists. Empty repositories are repositories without branches.
         /// API method documentation <see href="https://docs.github.com/rest/git/refs#create-a-reference" />
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitHub.OpenApiClient.Models.GitRef"/></returns>
@@ -77,7 +77,7 @@ namespace Soenneker.GitHub.OpenApiClient.Repos.Item.Item.Git.Refs
             return await RequestAdapter.SendAsync<global::Soenneker.GitHub.OpenApiClient.Models.GitRef>(requestInfo, global::Soenneker.GitHub.OpenApiClient.Models.GitRef.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a reference for your repository. You are unable to create new references for empty repositories, even if the commit SHA-1 hash used exists. Empty repositories are repositories without branches.
+        /// Creates a reference for your repository. You are unable to create new references for empty repositories, even if the commit object ID used exists. Empty repositories are repositories without branches.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

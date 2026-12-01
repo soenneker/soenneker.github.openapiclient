@@ -47,7 +47,7 @@ namespace Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AutomationsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/agents/repos/{owner}/{repo}/automations{?page*,per_page*,type*}", pathParameters)
+        public AutomationsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/agents/repos/{owner}/{repo}/automations{?is_tag_membership_included*,page*,per_page*,tag_id*,type*}", pathParameters)
         {
         }
         /// <summary>
@@ -55,7 +55,7 @@ namespace Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AutomationsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/agents/repos/{owner}/{repo}/automations{?page*,per_page*,type*}", rawUrl)
+        public AutomationsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/agents/repos/{owner}/{repo}/automations{?is_tag_membership_included*,page*,per_page*,tag_id*,type*}", rawUrl)
         {
         }
         /// <summary>
@@ -67,7 +67,12 @@ namespace Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsListRepoAutomations400Response">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsListRepoAutomations401Response">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsListRepoAutomations403Response">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsListRepoAutomations404Response">When receiving a 404 status code</exception>
+        /// <exception cref="global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsListRepoAutomations408Response">When receiving a 408 status code</exception>
+        /// <exception cref="global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsListRepoAutomations422Response">When receiving a 422 status code</exception>
+        /// <exception cref="global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsListRepoAutomations429Response">When receiving a 429 status code</exception>
+        /// <exception cref="global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsListRepoAutomations503Response">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsListRepoAutomations200Response?> GetAsync(Action<RequestConfiguration<global::Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.AutomationsRequestBuilder.AutomationsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -82,7 +87,12 @@ namespace Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations
             {
                 { "400", global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsListRepoAutomations400Response.CreateFromDiscriminatorValue },
                 { "401", global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsListRepoAutomations401Response.CreateFromDiscriminatorValue },
+                { "403", global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsListRepoAutomations403Response.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsListRepoAutomations404Response.CreateFromDiscriminatorValue },
+                { "408", global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsListRepoAutomations408Response.CreateFromDiscriminatorValue },
+                { "422", global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsListRepoAutomations422Response.CreateFromDiscriminatorValue },
+                { "429", global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsListRepoAutomations429Response.CreateFromDiscriminatorValue },
+                { "503", global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsListRepoAutomations503Response.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
@@ -180,12 +190,25 @@ namespace Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AutomationsRequestBuilderGetQueryParameters 
         {
+            /// <summary>Opt into tag membership fields: tag_ids, unavailable_tag_ids and tag_membership_version. Unavailable tag storage or policy returns an error, not an empty membership. Omit to preserve the legacy response.</summary>
+            [QueryParameter("is_tag_membership_included")]
+            public bool? IsTagMembershipIncluded { get; set; }
             /// <summary>The page number of the results to fetch.</summary>
             [QueryParameter("page")]
             public int? Page { get; set; }
             /// <summary>The number of results per page (max 100).</summary>
             [QueryParameter("per_page")]
             public int? PerPage { get; set; }
+            /// <summary>Filter automations by one active tag ID. Tag membership fields are included. Authorization and tag filtering precede totals and pagination. Omit to include both tagged and untagged automations. Names and special Untagged values are not supported.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("tag_id")]
+            public string? TagId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("tag_id")]
+            public string TagId { get; set; }
+#endif
             /// <summary>Filter automations by type. `personal` returns automations owned by their creator, `shared` returns automations owned by the repository. Omit to return both.</summary>
             [QueryParameter("type")]
             public global::Soenneker.GitHub.OpenApiClient.Models.AgentAutomationsListRepoAutomationsTypeParameter? Type { get; set; }

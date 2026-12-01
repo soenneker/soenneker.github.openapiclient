@@ -37,6 +37,18 @@ namespace Soenneker.GitHub.OpenApiClient.Models
             else if (parseNode.GetChildNode("product") is { } nullNodeProduct && nullNodeProduct.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Product = null;
             if (parseNode.GetChildNode("sku") is null) { _explicitNullValueSku = default!; _explicitNullProperties?.Remove("sku"); }
             else if (parseNode.GetChildNode("sku") is { } nullNodeSku && nullNodeSku.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Sku = null;
+            if (parseNode.GetChildNode("tokenCacheRead") is null) { _explicitNullValueTokenCacheRead = default!; _explicitNullProperties?.Remove("tokenCacheRead"); }
+            else if (parseNode.GetChildNode("tokenCacheRead") is { } nullNodeTokenCacheRead && nullNodeTokenCacheRead.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TokenCacheRead = null;
+            if (parseNode.GetChildNode("tokenCacheWrite") is null) { _explicitNullValueTokenCacheWrite = default!; _explicitNullProperties?.Remove("tokenCacheWrite"); }
+            else if (parseNode.GetChildNode("tokenCacheWrite") is { } nullNodeTokenCacheWrite && nullNodeTokenCacheWrite.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TokenCacheWrite = null;
+            if (parseNode.GetChildNode("tokenImageInput") is null) { _explicitNullValueTokenImageInput = default!; _explicitNullProperties?.Remove("tokenImageInput"); }
+            else if (parseNode.GetChildNode("tokenImageInput") is { } nullNodeTokenImageInput && nullNodeTokenImageInput.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TokenImageInput = null;
+            if (parseNode.GetChildNode("tokenImageOutput") is null) { _explicitNullValueTokenImageOutput = default!; _explicitNullProperties?.Remove("tokenImageOutput"); }
+            else if (parseNode.GetChildNode("tokenImageOutput") is { } nullNodeTokenImageOutput && nullNodeTokenImageOutput.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TokenImageOutput = null;
+            if (parseNode.GetChildNode("tokenInput") is null) { _explicitNullValueTokenInput = default!; _explicitNullProperties?.Remove("tokenInput"); }
+            else if (parseNode.GetChildNode("tokenInput") is { } nullNodeTokenInput && nullNodeTokenInput.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TokenInput = null;
+            if (parseNode.GetChildNode("tokenOutput") is null) { _explicitNullValueTokenOutput = default!; _explicitNullProperties?.Remove("tokenOutput"); }
+            else if (parseNode.GetChildNode("tokenOutput") is { } nullNodeTokenOutput && nullNodeTokenOutput.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TokenOutput = null;
             if (parseNode.GetChildNode("unitType") is null) { _explicitNullValueUnitType = default!; _explicitNullProperties?.Remove("unitType"); }
             else if (parseNode.GetChildNode("unitType") is { } nullNodeUnitType && nullNodeUnitType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UnitType = null;
         }
@@ -94,6 +106,24 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         public string Sku { get => _explicitNullValueSku; set { _explicitNullValueSku = value; AdditionalData?.Remove("sku"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sku"); else _explicitNullProperties?.Remove("sku"); } }
         private string _explicitNullValueSku = default!;
 #endif
+        /// <summary>Raw cache read tokens, without pricing or discount adjustments.</summary>
+        public long? TokenCacheRead { get => _explicitNullValueTokenCacheRead; set { _explicitNullValueTokenCacheRead = value; AdditionalData?.Remove("tokenCacheRead"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tokenCacheRead"); else _explicitNullProperties?.Remove("tokenCacheRead"); } }
+        private long? _explicitNullValueTokenCacheRead = default!;
+        /// <summary>Raw cache creation tokens, excluding extended cache creation.</summary>
+        public long? TokenCacheWrite { get => _explicitNullValueTokenCacheWrite; set { _explicitNullValueTokenCacheWrite = value; AdditionalData?.Remove("tokenCacheWrite"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tokenCacheWrite"); else _explicitNullProperties?.Remove("tokenCacheWrite"); } }
+        private long? _explicitNullValueTokenCacheWrite = default!;
+        /// <summary>Raw image input tokens, without pricing or discount adjustments.</summary>
+        public long? TokenImageInput { get => _explicitNullValueTokenImageInput; set { _explicitNullValueTokenImageInput = value; AdditionalData?.Remove("tokenImageInput"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tokenImageInput"); else _explicitNullProperties?.Remove("tokenImageInput"); } }
+        private long? _explicitNullValueTokenImageInput = default!;
+        /// <summary>Raw image output tokens, without pricing or discount adjustments.</summary>
+        public long? TokenImageOutput { get => _explicitNullValueTokenImageOutput; set { _explicitNullValueTokenImageOutput = value; AdditionalData?.Remove("tokenImageOutput"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tokenImageOutput"); else _explicitNullProperties?.Remove("tokenImageOutput"); } }
+        private long? _explicitNullValueTokenImageOutput = default!;
+        /// <summary>Raw input tokens, without pricing or discount adjustments.</summary>
+        public long? TokenInput { get => _explicitNullValueTokenInput; set { _explicitNullValueTokenInput = value; AdditionalData?.Remove("tokenInput"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tokenInput"); else _explicitNullProperties?.Remove("tokenInput"); } }
+        private long? _explicitNullValueTokenInput = default!;
+        /// <summary>Raw output tokens, without pricing or discount adjustments.</summary>
+        public long? TokenOutput { get => _explicitNullValueTokenOutput; set { _explicitNullValueTokenOutput = value; AdditionalData?.Remove("tokenOutput"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tokenOutput"); else _explicitNullProperties?.Remove("tokenOutput"); } }
+        private long? _explicitNullValueTokenOutput = default!;
         /// <summary>Unit type of the usage line item.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -127,7 +157,7 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(17)
             {
                 { "discountAmount", n => { DiscountAmount = n.GetDoubleValue(); } },
                 { "discountQuantity", n => { DiscountQuantity = n.GetDoubleValue(); } },
@@ -139,6 +169,12 @@ namespace Soenneker.GitHub.OpenApiClient.Models
                 { "pricePerUnit", n => { PricePerUnit = n.GetDoubleValue(); } },
                 { "product", n => { Product = n.GetStringValue(); } },
                 { "sku", n => { Sku = n.GetStringValue(); } },
+                { "tokenCacheRead", n => { TokenCacheRead = n.GetLongValue(); } },
+                { "tokenCacheWrite", n => { TokenCacheWrite = n.GetLongValue(); } },
+                { "tokenImageInput", n => { TokenImageInput = n.GetLongValue(); } },
+                { "tokenImageOutput", n => { TokenImageOutput = n.GetLongValue(); } },
+                { "tokenInput", n => { TokenInput = n.GetLongValue(); } },
+                { "tokenOutput", n => { TokenOutput = n.GetLongValue(); } },
                 { "unitType", n => { UnitType = n.GetStringValue(); } },
             };
         }
@@ -159,6 +195,12 @@ namespace Soenneker.GitHub.OpenApiClient.Models
             writer.WriteDoubleValue("pricePerUnit", PricePerUnit);
             writer.WriteStringValue("product", Product);
             writer.WriteStringValue("sku", Sku);
+            writer.WriteLongValue("tokenCacheRead", TokenCacheRead);
+            writer.WriteLongValue("tokenCacheWrite", TokenCacheWrite);
+            writer.WriteLongValue("tokenImageInput", TokenImageInput);
+            writer.WriteLongValue("tokenImageOutput", TokenImageOutput);
+            writer.WriteLongValue("tokenInput", TokenInput);
+            writer.WriteLongValue("tokenOutput", TokenOutput);
             writer.WriteStringValue("unitType", UnitType);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

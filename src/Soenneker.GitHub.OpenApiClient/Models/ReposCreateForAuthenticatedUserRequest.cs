@@ -37,6 +37,8 @@ namespace Soenneker.GitHub.OpenApiClient.Models
             else if (parseNode.GetChildNode("has_discussions") is { } nullNodeHasDiscussions && nullNodeHasDiscussions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HasDiscussions = null;
             if (parseNode.GetChildNode("has_downloads") is null) { _explicitNullValueHasDownloads = default!; _explicitNullProperties?.Remove("has_downloads"); }
             else if (parseNode.GetChildNode("has_downloads") is { } nullNodeHasDownloads && nullNodeHasDownloads.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HasDownloads = null;
+            if (parseNode.GetChildNode("hash_algorithm") is null) { _explicitNullValueHashAlgorithm = default!; _explicitNullProperties?.Remove("hash_algorithm"); }
+            else if (parseNode.GetChildNode("hash_algorithm") is { } nullNodeHashAlgorithm && nullNodeHashAlgorithm.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HashAlgorithm = null;
             if (parseNode.GetChildNode("has_issues") is null) { _explicitNullValueHasIssues = default!; _explicitNullProperties?.Remove("has_issues"); }
             else if (parseNode.GetChildNode("has_issues") is { } nullNodeHasIssues && nullNodeHasIssues.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HasIssues = null;
             if (parseNode.GetChildNode("has_projects") is null) { _explicitNullValueHasProjects = default!; _explicitNullProperties?.Remove("has_projects"); }
@@ -111,6 +113,9 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         /// <summary>Whether downloads are enabled.</summary>
         public bool? HasDownloads { get => _explicitNullValueHasDownloads; set { _explicitNullValueHasDownloads = value; AdditionalData?.Remove("has_downloads"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("has_downloads"); else _explicitNullProperties?.Remove("has_downloads"); } }
         private bool? _explicitNullValueHasDownloads = default!;
+        /// <summary>The hash algorithm to be used for this repository.  This value cannot be changed after repository creation.- `sha1` - Use the SHA-1 hash algorithm.- `sha256` - Use the SHA-256 hash algorithm, which requires Git 2.30 or newer.&gt; [!NOTE]&gt; Repositories with the SHA-256 hash algorithm are in preview and subject to change.</summary>
+        public global::Soenneker.GitHub.OpenApiClient.Models.ReposCreateForAuthenticatedUserRequestHashAlgorithm? HashAlgorithm { get => _explicitNullValueHashAlgorithm; set { _explicitNullValueHashAlgorithm = value; AdditionalData?.Remove("hash_algorithm"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hash_algorithm"); else _explicitNullProperties?.Remove("hash_algorithm"); } }
+        private global::Soenneker.GitHub.OpenApiClient.Models.ReposCreateForAuthenticatedUserRequestHashAlgorithm? _explicitNullValueHashAlgorithm = default!;
         /// <summary>Whether issues are enabled.</summary>
         public bool? HasIssues { get => _explicitNullValueHasIssues; set { _explicitNullValueHasIssues = value; AdditionalData?.Remove("has_issues"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("has_issues"); else _explicitNullProperties?.Remove("has_issues"); } }
         private bool? _explicitNullValueHasIssues = default!;
@@ -207,7 +212,7 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(23)
+            return new Dictionary<string, Action<IParseNode>>(24)
             {
                 { "allow_auto_merge", n => { AllowAutoMerge = n.GetBoolValue(); } },
                 { "allow_merge_commit", n => { AllowMergeCommit = n.GetBoolValue(); } },
@@ -222,6 +227,7 @@ namespace Soenneker.GitHub.OpenApiClient.Models
                 { "has_issues", n => { HasIssues = n.GetBoolValue(); } },
                 { "has_projects", n => { HasProjects = n.GetBoolValue(); } },
                 { "has_wiki", n => { HasWiki = n.GetBoolValue(); } },
+                { "hash_algorithm", n => { var parsed = n.GetEnumValue<global::Soenneker.GitHub.OpenApiClient.Models.ReposCreateForAuthenticatedUserRequestHashAlgorithm>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueHashAlgorithm = default; _explicitNullProperties?.Remove("hash_algorithm"); AdditionalData["hash_algorithm"] = unknown; } else { HashAlgorithm = parsed; AdditionalData.Remove("hash_algorithm"); } } },
                 { "homepage", n => { Homepage = n.GetStringValue(); } },
                 { "is_template", n => { IsTemplate = n.GetBoolValue(); } },
                 { "license_template", n => { LicenseTemplate = n.GetStringValue(); } },
@@ -251,6 +257,7 @@ namespace Soenneker.GitHub.OpenApiClient.Models
             writer.WriteStringValue("gitignore_template", GitignoreTemplate);
             writer.WriteBoolValue("has_discussions", HasDiscussions);
             writer.WriteBoolValue("has_downloads", HasDownloads);
+            writer.WriteEnumValue<global::Soenneker.GitHub.OpenApiClient.Models.ReposCreateForAuthenticatedUserRequestHashAlgorithm>("hash_algorithm", HashAlgorithm);
             writer.WriteBoolValue("has_issues", HasIssues);
             writer.WriteBoolValue("has_projects", HasProjects);
             writer.WriteBoolValue("has_wiki", HasWiki);
