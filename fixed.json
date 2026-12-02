@@ -7366,7 +7366,7 @@
             "$ref": "#/components/responses/not_found"
           },
           "409": {
-            "description": "Conflict because security configuration work is already in progress.",
+            "description": "Conflict because security configuration work is already in progress, or an organization\nin the enterprise has reached the maximum of 25 enablement events in progress per organization.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7512,7 +7512,7 @@
             "$ref": "#/components/responses/not_found"
           },
           "409": {
-            "description": "Conflict because security configuration work is already in progress.",
+            "description": "Conflict because security configuration work is already in progress, or an\norganization in the enterprise has reached the maximum of 25 enablement events\nin progress per organization.",
             "content": {
               "application/json": {
                 "schema": {
@@ -22226,7 +22226,7 @@
             "$ref": "#/components/responses/not_found"
           },
           "409": {
-            "description": "Conflict because security configuration work is already in progress.",
+            "description": "Conflict because security configuration work is already in progress, or the organization\nhas reached the maximum of 25 enablement events in progress per organization.",
             "content": {
               "application/json": {
                 "schema": {
@@ -22379,7 +22379,7 @@
             "$ref": "#/components/responses/not_found"
           },
           "409": {
-            "description": "Conflict because security configuration work is already in progress for the\norganization, security configuration changes are blocked for the organization,\nor another organization in the same enterprise is applying security configurations.",
+            "description": "Conflict because security configuration work is already in progress for the\norganization, security configuration changes are blocked for the organization,\nanother organization in the same enterprise is applying security configurations,\nor the organization has reached the maximum of 25 enablement events in progress\nper organization.",
             "content": {
               "application/json": {
                 "schema": {
@@ -76972,7 +76972,7 @@
           "pulls"
         ],
         "summary": "List commits on a pull request",
-        "description": "Lists a maximum of 250 commits for a pull request. To receive a complete\ncommit list for pull requests with more than 250 commits, use the [List commits](https://docs.github.com/rest/commits/commits#list-commits)\nendpoint.\n\nThis endpoint supports the following custom media types. For more information, see \u0022[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types).\u0022\n\n- **\u0060application/vnd.github.raw\u002Bjson\u0060**: Returns the raw markdown body. Response will include \u0060body\u0060. This is the default if you do not pass any specific media type.\n- **\u0060application/vnd.github.text\u002Bjson\u0060**: Returns a text only representation of the markdown body. Response will include \u0060body_text\u0060.\n- **\u0060application/vnd.github.html\u002Bjson\u0060**: Returns HTML rendered from the body\u0027s markdown. Response will include \u0060body_html\u0060.\n- **\u0060application/vnd.github.full\u002Bjson\u0060**: Returns raw, text, and HTML representations. Response will include \u0060body\u0060, \u0060body_text\u0060, and \u0060body_html\u0060.",
+        "description": "Lists a maximum of 250 commits for a pull request. To receive a complete\ncommit list for pull requests with more than 250 commits, use the [List commits](https://docs.github.com/rest/commits/commits#list-commits)\nendpoint.",
         "externalDocs": {
           "description": "API method documentation",
           "url": "https://docs.github.com/rest/pulls/pulls#list-commits-on-a-pull-request"
@@ -77213,7 +77213,7 @@
           "pulls"
         ],
         "summary": "List pull requests files",
-        "description": "Lists the files in a specified pull request.\n\n\u003E [!NOTE]\n\u003E Responses include a maximum of 3000 files. The paginated response returns 30 files per page by default.\n\nThis endpoint supports the following custom media types. For more information, see \u0022[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types).\u0022\n\n- **\u0060application/vnd.github.raw\u002Bjson\u0060**: Returns the raw markdown body. Response will include \u0060body\u0060. This is the default if you do not pass any specific media type.\n- **\u0060application/vnd.github.text\u002Bjson\u0060**: Returns a text only representation of the markdown body. Response will include \u0060body_text\u0060.\n- **\u0060application/vnd.github.html\u002Bjson\u0060**: Returns HTML rendered from the body\u0027s markdown. Response will include \u0060body_html\u0060.\n- **\u0060application/vnd.github.full\u002Bjson\u0060**: Returns raw, text, and HTML representations. Response will include \u0060body\u0060, \u0060body_text\u0060, and \u0060body_html\u0060.",
+        "description": "Lists the files in a specified pull request.\n\n\u003E [!NOTE]\n\u003E Responses include a maximum of 3000 files. The paginated response returns 30 files per page by default.",
         "externalDocs": {
           "description": "API method documentation",
           "url": "https://docs.github.com/rest/pulls/pulls#list-pull-requests-files"
