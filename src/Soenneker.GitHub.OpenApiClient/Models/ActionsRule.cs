@@ -52,6 +52,7 @@ namespace Soenneker.GitHub.OpenApiClient.Models
             var mappingValue = parseNode.GetChildNode("type")?.GetStringValue();
             return mappingValue switch
             {
+                "require_lockfile" => new global::Soenneker.GitHub.OpenApiClient.Models.ActionsRuleRequireLockfileVariant(),
                 "restrict_actions_actors" => new global::Soenneker.GitHub.OpenApiClient.Models.ActionsRuleRestrictActionsActorsVariant(),
                 "restrict_action_events" => new global::Soenneker.GitHub.OpenApiClient.Models.ActionsRuleRestrictActionEventsVariant(),
                 _ => new global::Soenneker.GitHub.OpenApiClient.Models.ActionsRule(),

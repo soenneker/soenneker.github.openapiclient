@@ -108313,7 +108313,8 @@
           "propertyName": "type",
           "mapping": {
             "restrict_actions_actors": "#/components/schemas/ActionsRuleRestrictActionsActorsVariant",
-            "restrict_action_events": "#/components/schemas/ActionsRuleRestrictActionEventsVariant"
+            "restrict_action_events": "#/components/schemas/ActionsRuleRestrictActionEventsVariant",
+            "require_lockfile": "#/components/schemas/ActionsRuleRequireLockfileVariant"
           }
         },
         "x-client-original-tagged-union": {
@@ -108324,6 +108325,9 @@
             },
             {
               "$ref": "#/components/schemas/ActionsRuleRestrictActionEvents"
+            },
+            {
+              "$ref": "#/components/schemas/ActionsRuleRequireLockfile"
             }
           ],
           "description": "An actions rule.",
@@ -108331,7 +108335,8 @@
             "propertyName": "type",
             "mapping": {
               "restrict_actions_actors": "#/components/schemas/ActionsRuleRestrictActionsActors",
-              "restrict_action_events": "#/components/schemas/ActionsRuleRestrictActionEvents"
+              "restrict_action_events": "#/components/schemas/ActionsRuleRestrictActionEvents",
+              "require_lockfile": "#/components/schemas/ActionsRuleRequireLockfile"
             }
           }
         },
@@ -116095,6 +116100,29 @@
           "end_column": {
             "type": "number",
             "description": "The one-based column at which the secret ends within the end line of the raw job log."
+          },
+          "commit_sha": {
+            "type": "string",
+            "description": "The head commit SHA captured for the workflow run, or null when unavailable.",
+            "nullable": true
+          },
+          "workflow_run_id": {
+            "type": "integer",
+            "description": "The ID of the workflow run containing the log, or null when unavailable.",
+            "format": "int64",
+            "nullable": true
+          },
+          "job_id": {
+            "type": "integer",
+            "description": "The ID of the job containing the log.",
+            "format": "int64"
+          },
+          "html_url": {
+            "type": "string",
+            "description": "The GitHub URL for the job log, including the step and line fragment when available, or null when the workflow run ID is unavailable.",
+            "nullable": true,
+            "example": "https://github.com/octocat/Hello-World/actions/runs/31745613608/job/94599319428#step:4:12",
+            "x-client-original-format": "uri"
           }
         },
         "description": "Represents an \u0027actions_log\u0027 secret scanning location type. The path identifies the workflow definition, while line and column positions identify the secret in the raw job log, not in the workflow file."
@@ -116518,7 +116546,7 @@
             "description": "A human-readable description of the error."
           }
         },
-        "description": "A validation error for a custom pattern in a batch operation."
+        "description": "A validation error for a custom pattern in a bulk operation."
       },
       "SecretScanningCustomPatternToDelete": {
         "title": "Secret Scanning Custom Pattern To Delete",
@@ -171723,7 +171751,7 @@
       },
       "ReposCreateUsingTemplateRequestCustomProperties": {
         "type": "object",
-        "description": "The custom properties for the new repository. The keys are the custom property names, and the values are the corresponding custom property values.\nDuring rollout, this parameter is available only for organization-owned repositories when template repository custom properties support has been enabled for the destination organization. Otherwise, providing this parameter returns HTTP 422."
+        "description": "The custom properties for the new repository. The keys are the custom property names, and the values are the corresponding custom property values.\nThis parameter is only supported for organization-owned repositories. Providing it when the owner is a user returns HTTP 422."
       },
       "AppsListInstallationReposForAuthenticatedUser200ResponseRepositoriesItem": {
         "required": [
@@ -185627,6 +185655,22 @@
             {
               "value": "restrict_action_events",
               "name": "RestrictActionEvents"
+            }
+          ]
+        }
+      },
+      "RequireLockfileType": {
+        "enum": [
+          "require_lockfile"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "RequireLockfileType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "require_lockfile",
+              "name": "RequireLockfile"
             }
           ]
         }
@@ -224343,6 +224387,26 @@
               }
             },
             "description": "Choose specific GitHub events that will trigger Actions workflows."
+          }
+        ]
+      },
+      "ActionsRuleRequireLockfileVariant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ActionsRule"
+          },
+          {
+            "title": "require_lockfile",
+            "required": [
+              "type"
+            ],
+            "type": "object",
+            "properties": {
+              "type": {
+                "$ref": "#/components/schemas/RequireLockfileType"
+              }
+            },
+            "description": "Require workflows to use a lockfile."
           }
         ]
       },
@@ -289448,6 +289512,19 @@
         }
       },
       "description": "Choose specific GitHub events that will trigger Actions workflows."
+    },
+    "ActionsRuleRequireLockfile": {
+      "title": "require_lockfile",
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/RequireLockfileType"
+        }
+      },
+      "description": "Require workflows to use a lockfile."
     },
     "CampaignAlertType": {
       "title": "Campaign alert type",
