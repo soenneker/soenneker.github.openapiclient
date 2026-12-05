@@ -126724,6 +126724,13 @@
                 "kind": "CUSTOM_INSTRUCTIONS",
                 "name": "custom instructions",
                 "path": ".github/copilot-instructions.md"
+              },
+              {
+                "kind": "CUSTOM_AGENT",
+                "name": "style-reviewer",
+                "contributor_id": "agent-42",
+                "scope": "PLUGIN",
+                "plugin_name": "style-checks"
               }
             ]
           },
@@ -128397,6 +128404,13 @@
                 "kind": "CUSTOM_INSTRUCTIONS",
                 "name": "custom instructions",
                 "path": ".github/copilot-instructions.md"
+              },
+              {
+                "kind": "CUSTOM_AGENT",
+                "name": "style-reviewer",
+                "contributor_id": "agent-42",
+                "scope": "PLUGIN",
+                "plugin_name": "style-checks"
               }
             ]
           },
@@ -141170,6 +141184,17 @@
           "path": {
             "type": "string",
             "description": "The validated repository-relative source path, if available. Commit OIDs are not exposed."
+          },
+          "contributor_id": {
+            "type": "string",
+            "description": "The opaque identifier for a contributing custom agent. Agents with the same display name can have different identifiers."
+          },
+          "scope": {
+            "$ref": "#/components/schemas/PullRequestReviewCommentCopilotCodeReviewSourcesItemScope"
+          },
+          "plugin_name": {
+            "type": "string",
+            "description": "The display name of the plugin that supplied the custom agent, if known."
           }
         }
       },
@@ -141610,6 +141635,17 @@
           "path": {
             "type": "string",
             "description": "The validated repository-relative source path, if available. Commit OIDs are not exposed."
+          },
+          "contributor_id": {
+            "type": "string",
+            "description": "The opaque identifier for a contributing custom agent. Agents with the same display name can have different identifiers."
+          },
+          "scope": {
+            "$ref": "#/components/schemas/ReviewCommentCopilotCodeReviewSourcesItemScope"
+          },
+          "plugin_name": {
+            "type": "string",
+            "description": "The display name of the plugin that supplied the custom agent, if known."
           }
         }
       },
@@ -194605,7 +194641,8 @@
         "enum": [
           "SKILL",
           "MCP",
-          "CUSTOM_INSTRUCTIONS"
+          "CUSTOM_INSTRUCTIONS",
+          "CUSTOM_AGENT"
         ],
         "type": "string",
         "description": "The kind of contributing source.",
@@ -194624,6 +194661,42 @@
             {
               "value": "CUSTOM_INSTRUCTIONS",
               "name": "CustomInstructions"
+            },
+            {
+              "value": "CUSTOM_AGENT",
+              "name": "CustomAgent"
+            }
+          ]
+        }
+      },
+      "PullRequestReviewCommentCopilotCodeReviewSourcesItemScope": {
+        "enum": [
+          "REPOSITORY",
+          "ORGANIZATION",
+          "ENTERPRISE",
+          "PLUGIN"
+        ],
+        "type": "string",
+        "description": "Where the custom agent comes from, if known.",
+        "x-ms-enum": {
+          "name": "PullRequestReviewCommentCopilotCodeReviewSourcesItemScope",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "REPOSITORY",
+              "name": "Repository"
+            },
+            {
+              "value": "ORGANIZATION",
+              "name": "Organization"
+            },
+            {
+              "value": "ENTERPRISE",
+              "name": "Enterprise"
+            },
+            {
+              "value": "PLUGIN",
+              "name": "Plugin"
             }
           ]
         }
@@ -194632,7 +194705,8 @@
         "enum": [
           "SKILL",
           "MCP",
-          "CUSTOM_INSTRUCTIONS"
+          "CUSTOM_INSTRUCTIONS",
+          "CUSTOM_AGENT"
         ],
         "type": "string",
         "description": "The kind of contributing source.",
@@ -194651,6 +194725,42 @@
             {
               "value": "CUSTOM_INSTRUCTIONS",
               "name": "CustomInstructions"
+            },
+            {
+              "value": "CUSTOM_AGENT",
+              "name": "CustomAgent"
+            }
+          ]
+        }
+      },
+      "ReviewCommentCopilotCodeReviewSourcesItemScope": {
+        "enum": [
+          "REPOSITORY",
+          "ORGANIZATION",
+          "ENTERPRISE",
+          "PLUGIN"
+        ],
+        "type": "string",
+        "description": "Where the custom agent comes from, if known.",
+        "x-ms-enum": {
+          "name": "ReviewCommentCopilotCodeReviewSourcesItemScope",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "REPOSITORY",
+              "name": "Repository"
+            },
+            {
+              "value": "ORGANIZATION",
+              "name": "Organization"
+            },
+            {
+              "value": "ENTERPRISE",
+              "name": "Enterprise"
+            },
+            {
+              "value": "PLUGIN",
+              "name": "Plugin"
             }
           ]
         }

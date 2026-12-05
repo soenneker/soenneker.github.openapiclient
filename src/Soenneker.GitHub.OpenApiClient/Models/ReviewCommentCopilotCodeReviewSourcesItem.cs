@@ -17,16 +17,32 @@ namespace Soenneker.GitHub.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("contributor_id") is null) { _explicitNullValueContributorId = default!; _explicitNullProperties?.Remove("contributor_id"); }
+            else if (parseNode.GetChildNode("contributor_id") is { } nullNodeContributorId && nullNodeContributorId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ContributorId = null;
             if (parseNode.GetChildNode("kind") is null) { _explicitNullValueKind = default!; _explicitNullProperties?.Remove("kind"); }
             else if (parseNode.GetChildNode("kind") is { } nullNodeKind && nullNodeKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Kind = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("path") is null) { _explicitNullValuePath = default!; _explicitNullProperties?.Remove("path"); }
             else if (parseNode.GetChildNode("path") is { } nullNodePath && nullNodePath.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Path = null;
+            if (parseNode.GetChildNode("plugin_name") is null) { _explicitNullValuePluginName = default!; _explicitNullProperties?.Remove("plugin_name"); }
+            else if (parseNode.GetChildNode("plugin_name") is { } nullNodePluginName && nullNodePluginName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PluginName = null;
+            if (parseNode.GetChildNode("scope") is null) { _explicitNullValueScope = default!; _explicitNullProperties?.Remove("scope"); }
+            else if (parseNode.GetChildNode("scope") is { } nullNodeScope && nullNodeScope.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Scope = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The opaque identifier for a contributing custom agent. Agents with the same display name can have different identifiers.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ContributorId { get => _explicitNullValueContributorId; set { _explicitNullValueContributorId = value; AdditionalData?.Remove("contributor_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("contributor_id"); else _explicitNullProperties?.Remove("contributor_id"); } }
+        private string? _explicitNullValueContributorId = default!;
+#nullable restore
+#else
+        public string ContributorId { get => _explicitNullValueContributorId; set { _explicitNullValueContributorId = value; AdditionalData?.Remove("contributor_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("contributor_id"); else _explicitNullProperties?.Remove("contributor_id"); } }
+        private string _explicitNullValueContributorId = default!;
+#endif
         /// <summary>The kind of contributing source.</summary>
         public global::Soenneker.GitHub.OpenApiClient.Models.ReviewCommentCopilotCodeReviewSourcesItemKind? Kind { get => _explicitNullValueKind; set { _explicitNullValueKind = value; AdditionalData?.Remove("kind"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kind"); else _explicitNullProperties?.Remove("kind"); } }
         private global::Soenneker.GitHub.OpenApiClient.Models.ReviewCommentCopilotCodeReviewSourcesItemKind? _explicitNullValueKind = default!;
@@ -50,6 +66,19 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         public string Path { get => _explicitNullValuePath; set { _explicitNullValuePath = value; AdditionalData?.Remove("path"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("path"); else _explicitNullProperties?.Remove("path"); } }
         private string _explicitNullValuePath = default!;
 #endif
+        /// <summary>The display name of the plugin that supplied the custom agent, if known.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PluginName { get => _explicitNullValuePluginName; set { _explicitNullValuePluginName = value; AdditionalData?.Remove("plugin_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("plugin_name"); else _explicitNullProperties?.Remove("plugin_name"); } }
+        private string? _explicitNullValuePluginName = default!;
+#nullable restore
+#else
+        public string PluginName { get => _explicitNullValuePluginName; set { _explicitNullValuePluginName = value; AdditionalData?.Remove("plugin_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("plugin_name"); else _explicitNullProperties?.Remove("plugin_name"); } }
+        private string _explicitNullValuePluginName = default!;
+#endif
+        /// <summary>Where the custom agent comes from, if known.</summary>
+        public global::Soenneker.GitHub.OpenApiClient.Models.ReviewCommentCopilotCodeReviewSourcesItemScope? Scope { get => _explicitNullValueScope; set { _explicitNullValueScope = value; AdditionalData?.Remove("scope"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scope"); else _explicitNullProperties?.Remove("scope"); } }
+        private global::Soenneker.GitHub.OpenApiClient.Models.ReviewCommentCopilotCodeReviewSourcesItemScope? _explicitNullValueScope = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitHub.OpenApiClient.Models.ReviewCommentCopilotCodeReviewSourcesItem"/> and sets the default values.
         /// </summary>
@@ -73,11 +102,14 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
+                { "contributor_id", n => { ContributorId = n.GetStringValue(); } },
                 { "kind", n => { var parsed = n.GetEnumValue<global::Soenneker.GitHub.OpenApiClient.Models.ReviewCommentCopilotCodeReviewSourcesItemKind>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueKind = default; _explicitNullProperties?.Remove("kind"); AdditionalData["kind"] = unknown; } else { Kind = parsed; AdditionalData.Remove("kind"); } } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "path", n => { Path = n.GetStringValue(); } },
+                { "plugin_name", n => { PluginName = n.GetStringValue(); } },
+                { "scope", n => { var parsed = n.GetEnumValue<global::Soenneker.GitHub.OpenApiClient.Models.ReviewCommentCopilotCodeReviewSourcesItemScope>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueScope = default; _explicitNullProperties?.Remove("scope"); AdditionalData["scope"] = unknown; } else { Scope = parsed; AdditionalData.Remove("scope"); } } },
             };
         }
         /// <summary>
@@ -87,9 +119,12 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("contributor_id", ContributorId);
             writer.WriteEnumValue<global::Soenneker.GitHub.OpenApiClient.Models.ReviewCommentCopilotCodeReviewSourcesItemKind>("kind", Kind);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("path", Path);
+            writer.WriteStringValue("plugin_name", PluginName);
+            writer.WriteEnumValue<global::Soenneker.GitHub.OpenApiClient.Models.ReviewCommentCopilotCodeReviewSourcesItemScope>("scope", Scope);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -19,5 +19,9 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         #pragma warning disable CS1591
         CustomInstructions,
         #pragma warning restore CS1591
+        [EnumMember(Value = "CUSTOM_AGENT")]
+        #pragma warning disable CS1591
+        CustomAgent,
+        #pragma warning restore CS1591
     }
 }
