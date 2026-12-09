@@ -22,6 +22,8 @@ namespace Soenneker.GitHub.OpenApiClient.Models
             else if (parseNode.GetChildNode("created_at") is { } nullNodeCreatedAt && nullNodeCreatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedAt = null;
             if (parseNode.GetChildNode("custom_pattern_version") is null) { _explicitNullValueCustomPatternVersion = default!; _explicitNullProperties?.Remove("custom_pattern_version"); }
             else if (parseNode.GetChildNode("custom_pattern_version") is { } nullNodeCustomPatternVersion && nullNodeCustomPatternVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CustomPatternVersion = null;
+            if (parseNode.GetChildNode("dry_run") is null) { _explicitNullValueDryRun = default!; _explicitNullProperties?.Remove("dry_run"); }
+            else if (parseNode.GetChildNode("dry_run") is { } nullNodeDryRun && nullNodeDryRun.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DryRun = null;
             if (parseNode.GetChildNode("end_delimiter") is null) { _explicitNullValueEndDelimiter = default!; _explicitNullProperties?.Remove("end_delimiter"); }
             else if (parseNode.GetChildNode("end_delimiter") is { } nullNodeEndDelimiter && nullNodeEndDelimiter.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EndDelimiter = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
@@ -60,6 +62,16 @@ namespace Soenneker.GitHub.OpenApiClient.Models
 #else
         public string CustomPatternVersion { get => _explicitNullValueCustomPatternVersion; set { _explicitNullValueCustomPatternVersion = value; AdditionalData?.Remove("custom_pattern_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_pattern_version"); else _explicitNullProperties?.Remove("custom_pattern_version"); } }
         private string _explicitNullValueCustomPatternVersion = default!;
+#endif
+        /// <summary>The most recent dry run of the custom pattern. `null` if the custom pattern has no dry run.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.GitHub.OpenApiClient.Models.SecretScanningCustomPatternWithDryRunDryRun? DryRun { get => _explicitNullValueDryRun; set { _explicitNullValueDryRun = value; AdditionalData?.Remove("dry_run"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dry_run"); else _explicitNullProperties?.Remove("dry_run"); } }
+        private global::Soenneker.GitHub.OpenApiClient.Models.SecretScanningCustomPatternWithDryRunDryRun? _explicitNullValueDryRun = default!;
+#nullable restore
+#else
+        public global::Soenneker.GitHub.OpenApiClient.Models.SecretScanningCustomPatternWithDryRunDryRun DryRun { get => _explicitNullValueDryRun; set { _explicitNullValueDryRun = value; AdditionalData?.Remove("dry_run"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dry_run"); else _explicitNullProperties?.Remove("dry_run"); } }
+        private global::Soenneker.GitHub.OpenApiClient.Models.SecretScanningCustomPatternWithDryRunDryRun _explicitNullValueDryRun = default!;
 #endif
         /// <summary>The end delimiter regex for the custom pattern.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -166,10 +178,11 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "custom_pattern_version", n => { CustomPatternVersion = n.GetStringValue(); } },
+                { "dry_run", n => { DryRun = n.GetObjectValue<global::Soenneker.GitHub.OpenApiClient.Models.SecretScanningCustomPatternWithDryRunDryRun>(global::Soenneker.GitHub.OpenApiClient.Models.SecretScanningCustomPatternWithDryRunDryRun.CreateFromDiscriminatorValue); } },
                 { "end_delimiter", n => { EndDelimiter = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetLongValue(); } },
                 { "must_match", n => { MustMatch = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -192,6 +205,7 @@ namespace Soenneker.GitHub.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
             writer.WriteStringValue("custom_pattern_version", CustomPatternVersion);
+            writer.WriteObjectValue<global::Soenneker.GitHub.OpenApiClient.Models.SecretScanningCustomPatternWithDryRunDryRun>("dry_run", DryRun);
             writer.WriteStringValue("end_delimiter", EndDelimiter);
             writer.WriteLongValue("id", Id);
             writer.WriteCollectionOfPrimitiveValues<string>("must_match", MustMatch);

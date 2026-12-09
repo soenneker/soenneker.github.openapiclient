@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.GitHub.OpenApiClient.Models;
+using Soenneker.GitHub.OpenApiClient.Orgs.Item.SecretScanning.CustomPatterns.DryRuns;
 using Soenneker.GitHub.OpenApiClient.Orgs.Item.SecretScanning.CustomPatterns.Item;
 using System.Collections.Generic;
 using System.IO;
@@ -18,6 +19,11 @@ namespace Soenneker.GitHub.OpenApiClient.Orgs.Item.SecretScanning.CustomPatterns
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CustomPatternsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The dryRuns property</summary>
+        public global::Soenneker.GitHub.OpenApiClient.Orgs.Item.SecretScanning.CustomPatterns.DryRuns.DryRunsRequestBuilder DryRuns
+        {
+            get => new global::Soenneker.GitHub.OpenApiClient.Orgs.Item.SecretScanning.CustomPatterns.DryRuns.DryRunsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>Gets an item from the Soenneker.GitHub.OpenApiClient.orgs.item.secretScanning.customPatterns.item collection</summary>
         /// <param name="position">The ID of the custom pattern.</param>
         /// <returns>A <see cref="global::Soenneker.GitHub.OpenApiClient.Orgs.Item.SecretScanning.CustomPatterns.Item.WithPatternItemRequestBuilder"/></returns>
@@ -35,7 +41,7 @@ namespace Soenneker.GitHub.OpenApiClient.Orgs.Item.SecretScanning.CustomPatterns
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public CustomPatternsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{org}/secret-scanning/custom-patterns{?after*,before*,direction*,push_protection*,sort*,state*}", pathParameters)
+        public CustomPatternsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{org}/secret-scanning/custom-patterns{?after*,before*,direction*,dry_run_status*,push_protection*,sort*,state*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +49,7 @@ namespace Soenneker.GitHub.OpenApiClient.Orgs.Item.SecretScanning.CustomPatterns
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public CustomPatternsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{org}/secret-scanning/custom-patterns{?after*,before*,direction*,push_protection*,sort*,state*}", rawUrl)
+        public CustomPatternsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{org}/secret-scanning/custom-patterns{?after*,before*,direction*,dry_run_status*,push_protection*,sort*,state*}", rawUrl)
         {
         }
         /// <summary>
@@ -243,6 +249,9 @@ namespace Soenneker.GitHub.OpenApiClient.Orgs.Item.SecretScanning.CustomPatterns
             /// <summary>The direction to sort the results by.</summary>
             [QueryParameter("direction")]
             public global::Soenneker.GitHub.OpenApiClient.Models.Direction? Direction { get; set; }
+            /// <summary>Filter custom patterns by the status of their dry run. When absent, returns patterns regardless of dry run status.</summary>
+            [QueryParameter("dry_run_status")]
+            public global::Soenneker.GitHub.OpenApiClient.Models.SecretScanningCustomPatternDryRunStatus? DryRunStatus { get; set; }
             /// <summary>Filter custom patterns by whether push protection is enabled. When absent, returns patterns regardless of push protection status.</summary>
             [QueryParameter("push_protection")]
             public global::Soenneker.GitHub.OpenApiClient.Models.SecretScanningCustomPatternPushProtection? PushProtection { get; set; }
