@@ -59,5 +59,9 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         #pragma warning disable CS1591
         PotentiallyReachableUnresolvedDynamicCall,
         #pragma warning restore CS1591
+        [EnumMember(Value = "potentially_reachable_vulnerability_not_reviewable")]
+        #pragma warning disable CS1591
+        PotentiallyReachableVulnerabilityNotReviewable,
+        #pragma warning restore CS1591
     }
 }

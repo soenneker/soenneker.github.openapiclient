@@ -75421,7 +75421,7 @@
           "repos"
         ],
         "summary": "List planning statuses for a repository",
-        "description": "Lists the selectable planning statuses available.\nPlanning statuses are returned in deterministic display order:\nBacklog, Todo, In progress, In review, Done, Not planned, and Duplicate.\nClients should expect new keys to be added.\nReturns \u0060404 Not Found\u0060 when issue statuses aren\u0027t available in the repository.\n\n\u003E [!NOTE]\n\u003E Issue statuses are in public preview and subject to change.\n\nYou need read access to the repository\u0027s issues to use this endpoint.\n\nOAuth app tokens and personal access tokens (classic) need the \u0060repo\u0060 scope\nto use this endpoint with a private repository.\n\nFine-grained access tokens require the \u0022Issues\u0022 repository permission (read).",
+        "description": "Lists the selectable planning statuses available.\nPlanning statuses are returned in deterministic display order:\nDraft, Backlog, Todo, In progress, In review, Done, Not planned, and Duplicate.\nClients should expect new keys to be added.\nReturns \u0060404 Not Found\u0060 when issue statuses aren\u0027t available in the repository.\n\n\u003E [!NOTE]\n\u003E Issue statuses are in public preview and subject to change.\n\nYou need read access to the repository\u0027s issues to use this endpoint.\n\nOAuth app tokens and personal access tokens (classic) need the \u0060repo\u0060 scope\nto use this endpoint with a private repository.\n\nFine-grained access tokens require the \u0022Issues\u0022 repository permission (read).",
         "externalDocs": {
           "description": "API method documentation",
           "url": "https://docs.github.com/rest/repos/planning-statuses#list-planning-statuses-for-a-repository"
@@ -158220,7 +158220,7 @@
           },
           "status": {
             "type": "string",
-            "description": "The initial status of the issue. Can be \u0060Backlog\u0060, \u0060Todo\u0060, \u0060In progress\u0060, or \u0060In review\u0060. If omitted, the issue starts in \u0060Backlog\u0060. If you do not have permission to set the status, the supplied value is ignored and the issue starts in \u0060Backlog\u0060. Cannot be \u0060null\u0060 or an empty string. Ignored when issue statuses aren\u0027t available in the repository. Issue statuses are in public preview and subject to change.",
+            "description": "The initial status of the issue. Can be \u0060Draft\u0060, \u0060Backlog\u0060, \u0060Todo\u0060, \u0060In progress\u0060, or \u0060In review\u0060. If omitted, the issue starts in \u0060Backlog\u0060. If you do not have permission to set the status, the supplied value is ignored and the issue starts in \u0060Backlog\u0060. Cannot be \u0060null\u0060 or an empty string. Ignored when issue statuses aren\u0027t available in the repository. Issue statuses are in public preview and subject to change.",
             "example": "In progress"
           },
           "assignee": {
@@ -158318,7 +158318,7 @@
           },
           "status": {
             "type": "string",
-            "description": "The status to give the issue. Can be \u0060Backlog\u0060, \u0060Todo\u0060, \u0060In progress\u0060, \u0060In review\u0060, \u0060Done\u0060, \u0060Not planned\u0060, or \u0060Duplicate\u0060. If omitted, the current status is preserved unless \u0060state\u0060 or \u0060state_reason\u0060 changes. Setting a status also updates \u0060state\u0060 and \u0060state_reason\u0060 as needed. If provided, \u0060state\u0060 and \u0060state_reason\u0060 must be consistent with the requested status. Changing the status to \u0060Duplicate\u0060 requires \u0060duplicate_issue_id\u0060. Cannot be \u0060null\u0060 or an empty string. The status and other applied field changes are saved together. If the status cannot be saved, those field changes are rolled back. Ignored when issue statuses aren\u0027t available in the repository. Issue statuses are in public preview and subject to change.",
+            "description": "The status to give the issue. Can be \u0060Draft\u0060, \u0060Backlog\u0060, \u0060Todo\u0060, \u0060In progress\u0060, \u0060In review\u0060, \u0060Done\u0060, \u0060Not planned\u0060, or \u0060Duplicate\u0060. If omitted, the current status is preserved unless \u0060state\u0060 or \u0060state_reason\u0060 changes. Setting a status also updates \u0060state\u0060 and \u0060state_reason\u0060 as needed. If provided, \u0060state\u0060 and \u0060state_reason\u0060 must be consistent with the requested status. Changing the status to \u0060Duplicate\u0060 requires \u0060duplicate_issue_id\u0060. Cannot be \u0060null\u0060 or an empty string. The status and other applied field changes are saved together. If the status cannot be saved, those field changes are rolled back. Ignored when issue statuses aren\u0027t available in the repository. Issue statuses are in public preview and subject to change.",
             "example": "In progress"
           },
           "state_reason": {
@@ -194170,7 +194170,8 @@
           "potentially_reachable_unclassified_analysis_state",
           "reachable_vulnerable_function_called",
           "unreachable_vulnerable_function_not_called",
-          "potentially_reachable_unresolved_dynamic_call"
+          "potentially_reachable_unresolved_dynamic_call",
+          "potentially_reachable_vulnerability_not_reviewable"
         ],
         "type": "string",
         "description": "The reason for the reachability verdict. This field is omitted when reachability analysis is disabled or no result has been computed.",
@@ -194230,6 +194231,10 @@
             {
               "value": "potentially_reachable_unresolved_dynamic_call",
               "name": "PotentiallyReachableUnresolvedDynamicCall"
+            },
+            {
+              "value": "potentially_reachable_vulnerability_not_reviewable",
+              "name": "PotentiallyReachableVulnerabilityNotReviewable"
             }
           ]
         }
@@ -195529,7 +195534,8 @@
           "potentially_reachable_unclassified_analysis_state",
           "reachable_vulnerable_function_called",
           "unreachable_vulnerable_function_not_called",
-          "potentially_reachable_unresolved_dynamic_call"
+          "potentially_reachable_unresolved_dynamic_call",
+          "potentially_reachable_vulnerability_not_reviewable"
         ],
         "type": "string",
         "description": "The reason for the reachability verdict. This field is omitted when reachability analysis is disabled or no result has been computed.",
@@ -195589,6 +195595,10 @@
             {
               "value": "potentially_reachable_unresolved_dynamic_call",
               "name": "PotentiallyReachableUnresolvedDynamicCall"
+            },
+            {
+              "value": "potentially_reachable_vulnerability_not_reviewable",
+              "name": "PotentiallyReachableVulnerabilityNotReviewable"
             }
           ]
         }
