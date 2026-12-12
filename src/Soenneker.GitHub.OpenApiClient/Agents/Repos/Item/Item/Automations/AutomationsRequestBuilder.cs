@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.AvailableTools;
 using Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.AvailableTriggers;
+using Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Configuration;
 using Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Item;
 using Soenneker.GitHub.OpenApiClient.Models;
 using System.Collections.Generic;
@@ -29,6 +30,11 @@ namespace Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations
         public global::Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.AvailableTriggers.AvailableTriggersRequestBuilder AvailableTriggers
         {
             get => new global::Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.AvailableTriggers.AvailableTriggersRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The configuration property</summary>
+        public global::Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Configuration.ConfigurationRequestBuilder Configuration
+        {
+            get => new global::Soenneker.GitHub.OpenApiClient.Agents.Repos.Item.Item.Automations.Configuration.ConfigurationRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Soenneker.GitHub.OpenApiClient.agents.repos.item.item.automations.item collection</summary>
         /// <param name="position">The unique identifier of the automation.</param>

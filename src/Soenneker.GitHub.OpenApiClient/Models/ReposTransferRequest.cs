@@ -17,6 +17,8 @@ namespace Soenneker.GitHub.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("custom_properties") is null) { _explicitNullValueCustomProperties = default!; _explicitNullProperties?.Remove("custom_properties"); }
+            else if (parseNode.GetChildNode("custom_properties") is { } nullNodeCustomProperties && nullNodeCustomProperties.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CustomProperties = null;
             if (parseNode.GetChildNode("new_name") is null) { _explicitNullValueNewName = default!; _explicitNullProperties?.Remove("new_name"); }
             else if (parseNode.GetChildNode("new_name") is { } nullNodeNewName && nullNodeNewName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NewName = null;
             if (parseNode.GetChildNode("new_owner") is null) { _explicitNullValueNewOwner = default!; _explicitNullProperties?.Remove("new_owner"); }
@@ -27,6 +29,16 @@ namespace Soenneker.GitHub.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Custom property values to set when the transfer does not require approval from the new owner. The keys are custom property names, and the values are the corresponding custom property values.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.GitHub.OpenApiClient.Models.ReposTransferRequestCustomProperties? CustomProperties { get => _explicitNullValueCustomProperties; set { _explicitNullValueCustomProperties = value; AdditionalData?.Remove("custom_properties"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_properties"); else _explicitNullProperties?.Remove("custom_properties"); } }
+        private global::Soenneker.GitHub.OpenApiClient.Models.ReposTransferRequestCustomProperties? _explicitNullValueCustomProperties = default!;
+#nullable restore
+#else
+        public global::Soenneker.GitHub.OpenApiClient.Models.ReposTransferRequestCustomProperties CustomProperties { get => _explicitNullValueCustomProperties; set { _explicitNullValueCustomProperties = value; AdditionalData?.Remove("custom_properties"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_properties"); else _explicitNullProperties?.Remove("custom_properties"); } }
+        private global::Soenneker.GitHub.OpenApiClient.Models.ReposTransferRequestCustomProperties _explicitNullValueCustomProperties = default!;
+#endif
         /// <summary>The new name to be given to the repository.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,8 +92,9 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
+                { "custom_properties", n => { CustomProperties = n.GetObjectValue<global::Soenneker.GitHub.OpenApiClient.Models.ReposTransferRequestCustomProperties>(global::Soenneker.GitHub.OpenApiClient.Models.ReposTransferRequestCustomProperties.CreateFromDiscriminatorValue); } },
                 { "new_name", n => { NewName = n.GetStringValue(); } },
                 { "new_owner", n => { NewOwner = n.GetStringValue(); } },
                 { "team_ids", n => { TeamIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
@@ -94,6 +107,7 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.GitHub.OpenApiClient.Models.ReposTransferRequestCustomProperties>("custom_properties", CustomProperties);
             writer.WriteStringValue("new_name", NewName);
             writer.WriteStringValue("new_owner", NewOwner);
             writer.WriteCollectionOfPrimitiveValues<int?>("team_ids", TeamIds);

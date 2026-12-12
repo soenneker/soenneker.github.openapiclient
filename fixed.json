@@ -1990,6 +1990,115 @@
         }
       }
     },
+    "/agents/repos/{owner}/{repo}/automations/configuration": {
+      "get": {
+        "tags": [
+          "agent-automations"
+        ],
+        "summary": "Get repository automation configuration",
+        "description": "\u003E [!NOTE]\n\u003E This endpoint is in public preview and is subject to change.\n\nReturns server-resolved automation enablement, management permission for the\nauthenticated caller\u0027s token, and effective repository policy constraints.\nRequires repository automation read permission, but remains available when\nthe automation rollout, public repository restrictions, or admin policy\ndisables automations. This read does not authorize a subsequent mutation or\nguarantee that any particular automation can execute.\n\nTo call this endpoint, OAuth app tokens and personal access tokens (classic)\nneed the \u0060repo\u0060 scope, or the \u0060public_repo\u0060 scope for public repositories.\nFine-grained user tokens need \u0022Agent tasks\u0022 repository permissions (read)\nwhen the repository uses Agent tasks permission mode, or \u0022Contents\u0022\nrepository permissions (read) in legacy mode. GitHub App installation access\ntokens are not supported.\n\n**Fine-grained access tokens for \u0022Get repository automation configuration\u0022**\n\nThis endpoint works with the following fine-grained token types:\n\n* [GitHub App user access tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)\n* [Fine-grained personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)\n\nThe required fine-grained token permission depends on the repository permission mode:\n\n* \u0022Agent tasks\u0022 repository permissions (read) when Agent tasks permission mode is enabled\n* \u0022Contents\u0022 repository permissions (read) in legacy mode\n\nGitHub App installation access tokens are not supported for this endpoint.\n",
+        "externalDocs": {
+          "description": "API method documentation",
+          "url": "https://docs.github.com/rest/agent-automations/agent-automations#get-repository-automation-configuration"
+        },
+        "operationId": "AgentAutomationsGetRepoAutomationConfiguration",
+        "parameters": [
+          {
+            "name": "owner",
+            "in": "path",
+            "description": "The account owner of the repository. The name is not case sensitive.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "repo",
+            "in": "path",
+            "description": "The name of the repository. The name is not case sensitive.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Repository automation configuration resolved successfully",
+            "headers": {
+              "Cache-Control": {
+                "description": "Caller-specific configuration must not be stored in a shared or persistent cache.",
+                "schema": {
+                  "type": "string",
+                  "example": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentAutomationsGetRepoAutomationConfiguration200Response"
+                },
+                "examples": {
+                  "reader": {
+                    "value": {
+                      "automations_enabled": true,
+                      "can_manage_automations": false,
+                      "allow_read_access_triggers": false,
+                      "require_trigger_scoped_writes": true
+                    }
+                  },
+                  "disabled": {
+                    "value": {
+                      "automations_enabled": false,
+                      "can_manage_automations": false,
+                      "allow_read_access_triggers": true,
+                      "require_trigger_scoped_writes": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentAutomationsGetRepoAutomationConfiguration401Response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Repository not found or access denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentAutomationsGetRepoAutomationConfiguration404Response"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Configuration could not be resolved; retry rather than treating this as a policy decision",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentAutomationsGetRepoAutomationConfiguration503Response"
+                }
+              }
+            }
+          }
+        },
+        "x-github": {
+          "githubCloudOnly": false,
+          "enabledForGitHubApps": true,
+          "category": "agent-automations",
+          "subcategory": "agent-automations"
+        }
+      }
+    },
     "/agents/repos/{owner}/{repo}/automations/{automationId}": {
       "get": {
         "tags": [
@@ -86755,7 +86864,11 @@
                       12,
                       345
                     ],
-                    "new_name": "octorepo"
+                    "new_name": "octorepo",
+                    "custom_properties": {
+                      "environment": "production",
+                      "team": "octoengineering"
+                    }
                   }
                 }
               }
@@ -148042,6 +148155,133 @@
         },
         "description": "Structured error response following GitHub REST API conventions.\nFor 422 Unprocessable Entity the errors array contains validation\ndetails; for other error status codes only message and\ndocumentation_url are returned."
       },
+      "AgentAutomationsGetRepoAutomationConfiguration200Response": {
+        "required": [
+          "automations_enabled",
+          "can_manage_automations",
+          "allow_read_access_triggers",
+          "require_trigger_scoped_writes"
+        ],
+        "type": "object",
+        "properties": {
+          "automations_enabled": {
+            "type": "boolean",
+            "description": "Whether repository rollout, visibility restrictions, and effective organization and repository policies permit automations, independent of the caller\u0027s write permission."
+          },
+          "can_manage_automations": {
+            "type": "boolean",
+            "description": "Whether automations are enabled and the authenticated caller\u0027s token has the repository permission required to manage them. Always false when automations_enabled is false. Creating or changing an automation still validates the submitted definition and current authorization."
+          },
+          "allow_read_access_triggers": {
+            "type": "boolean",
+            "description": "Whether repository policy permits an automation to accept events from read-access actors. Individual automations may still require write access."
+          },
+          "require_trigger_scoped_writes": {
+            "type": "boolean",
+            "description": "Whether effective policy and its enforcement rollout require writes to stay scoped to the triggering resource."
+          }
+        },
+        "description": "Effective repository automation enablement, caller management permission, and policy constraints."
+      },
+      "AgentAutomationsGetRepoAutomationConfiguration401Response": {
+        "required": [
+          "message",
+          "documentation_url"
+        ],
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Summary message (e.g. \u0022Validation Failed\u0022, \u0022Not Found\u0022)"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentAutomationsGetRepoAutomationConfiguration401ResponseErrorsItem"
+            },
+            "description": "List of validation errors (present only for 422 responses)"
+          },
+          "documentation_url": {
+            "type": "string",
+            "description": "URL to relevant API documentation"
+          },
+          "error_code": {
+            "type": "string",
+            "description": "Stable machine-readable code identifying the specific known failure. Omitted for failures without a classified cause."
+          },
+          "limited_resource": {
+            "type": "string",
+            "description": "Which resource was rate limited, present when \u0060error_code\u0060 is \u0060rate_limit_exceeded\u0060 and the resource is known. One of \u0060api\u0060, \u0060sandbox\u0060, or \u0060token_mint\u0060. Clients should tolerate new values."
+          }
+        },
+        "description": "Structured error response following GitHub REST API conventions.\nFor 422 Unprocessable Entity the errors array contains validation\ndetails; for other error status codes only message and\ndocumentation_url are returned."
+      },
+      "AgentAutomationsGetRepoAutomationConfiguration404Response": {
+        "required": [
+          "message",
+          "documentation_url"
+        ],
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Summary message (e.g. \u0022Validation Failed\u0022, \u0022Not Found\u0022)"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentAutomationsGetRepoAutomationConfiguration404ResponseErrorsItem"
+            },
+            "description": "List of validation errors (present only for 422 responses)"
+          },
+          "documentation_url": {
+            "type": "string",
+            "description": "URL to relevant API documentation"
+          },
+          "error_code": {
+            "type": "string",
+            "description": "Stable machine-readable code identifying the specific known failure. Omitted for failures without a classified cause."
+          },
+          "limited_resource": {
+            "type": "string",
+            "description": "Which resource was rate limited, present when \u0060error_code\u0060 is \u0060rate_limit_exceeded\u0060 and the resource is known. One of \u0060api\u0060, \u0060sandbox\u0060, or \u0060token_mint\u0060. Clients should tolerate new values."
+          }
+        },
+        "description": "Structured error response following GitHub REST API conventions.\nFor 422 Unprocessable Entity the errors array contains validation\ndetails; for other error status codes only message and\ndocumentation_url are returned."
+      },
+      "AgentAutomationsGetRepoAutomationConfiguration503Response": {
+        "required": [
+          "message",
+          "documentation_url"
+        ],
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Summary message (e.g. \u0022Validation Failed\u0022, \u0022Not Found\u0022)"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentAutomationsGetRepoAutomationConfiguration503ResponseErrorsItem"
+            },
+            "description": "List of validation errors (present only for 422 responses)"
+          },
+          "documentation_url": {
+            "type": "string",
+            "description": "URL to relevant API documentation"
+          },
+          "error_code": {
+            "type": "string",
+            "description": "Stable machine-readable code identifying the specific known failure. Omitted for failures without a classified cause."
+          },
+          "limited_resource": {
+            "type": "string",
+            "description": "Which resource was rate limited, present when \u0060error_code\u0060 is \u0060rate_limit_exceeded\u0060 and the resource is known. One of \u0060api\u0060, \u0060sandbox\u0060, or \u0060token_mint\u0060. Clients should tolerate new values."
+          }
+        },
+        "description": "Structured error response following GitHub REST API conventions.\nFor 422 Unprocessable Entity the errors array contains validation\ndetails; for other error status codes only message and\ndocumentation_url are returned."
+      },
       "AgentAutomationsGetRepoAutomation200Response": {
         "required": [
           "id",
@@ -160303,6 +160543,9 @@
             "type": "string",
             "description": "The new name to be given to the repository."
           },
+          "custom_properties": {
+            "$ref": "#/components/schemas/ReposTransferRequestCustomProperties"
+          },
           "team_ids": {
             "type": "array",
             "items": {
@@ -165703,6 +165946,21 @@
           }
         ]
       },
+      "ReposTransferRequestCustomPropertiesAdditionalProperties": {
+        "oneOf": [
+          {
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ],
+        "nullable": true
+      },
       "CodespacesCreateForAuthenticatedUserRequestOneOf1": {
         "required": [
           "repository_id"
@@ -167855,6 +168113,54 @@
         "properties": {
           "code": {
             "$ref": "#/components/schemas/AgentAutomationsListAvailableRepoAutomationTriggers404ResponseErrorsItemCode"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable message (populated when code is \u0022custom\u0022)"
+          }
+        },
+        "description": "A single validation error"
+      },
+      "AgentAutomationsGetRepoAutomationConfiguration401ResponseErrorsItem": {
+        "required": [
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/AgentAutomationsGetRepoAutomationConfiguration401ResponseErrorsItemCode"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable message (populated when code is \u0022custom\u0022)"
+          }
+        },
+        "description": "A single validation error"
+      },
+      "AgentAutomationsGetRepoAutomationConfiguration404ResponseErrorsItem": {
+        "required": [
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/AgentAutomationsGetRepoAutomationConfiguration404ResponseErrorsItemCode"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable message (populated when code is \u0022custom\u0022)"
+          }
+        },
+        "description": "A single validation error"
+      },
+      "AgentAutomationsGetRepoAutomationConfiguration503ResponseErrorsItem": {
+        "required": [
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/AgentAutomationsGetRepoAutomationConfiguration503ResponseErrorsItemCode"
           },
           "message": {
             "type": "string",
@@ -172608,6 +172914,13 @@
             "type": "string"
           }
         }
+      },
+      "ReposTransferRequestCustomProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/ReposTransferRequestCustomPropertiesAdditionalProperties"
+        },
+        "description": "Custom property values to set when the transfer does not require approval from the new owner. The keys are custom property names, and the values are the corresponding custom property values."
       },
       "ReposCreateUsingTemplateRequestCustomProperties": {
         "type": "object",
@@ -206072,6 +206385,132 @@
         "description": "Machine-readable error code",
         "x-ms-enum": {
           "name": "AgentAutomationsListAvailableRepoAutomationTriggers404ResponseErrorsItemCode",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "missing",
+              "name": "Missing"
+            },
+            {
+              "value": "missing_field",
+              "name": "MissingField"
+            },
+            {
+              "value": "invalid",
+              "name": "Invalid"
+            },
+            {
+              "value": "already_exists",
+              "name": "AlreadyExists"
+            },
+            {
+              "value": "unprocessable",
+              "name": "Unprocessable"
+            },
+            {
+              "value": "custom",
+              "name": "Custom"
+            }
+          ]
+        }
+      },
+      "AgentAutomationsGetRepoAutomationConfiguration401ResponseErrorsItemCode": {
+        "enum": [
+          "missing",
+          "missing_field",
+          "invalid",
+          "already_exists",
+          "unprocessable",
+          "custom"
+        ],
+        "type": "string",
+        "description": "Machine-readable error code",
+        "x-ms-enum": {
+          "name": "AgentAutomationsGetRepoAutomationConfiguration401ResponseErrorsItemCode",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "missing",
+              "name": "Missing"
+            },
+            {
+              "value": "missing_field",
+              "name": "MissingField"
+            },
+            {
+              "value": "invalid",
+              "name": "Invalid"
+            },
+            {
+              "value": "already_exists",
+              "name": "AlreadyExists"
+            },
+            {
+              "value": "unprocessable",
+              "name": "Unprocessable"
+            },
+            {
+              "value": "custom",
+              "name": "Custom"
+            }
+          ]
+        }
+      },
+      "AgentAutomationsGetRepoAutomationConfiguration404ResponseErrorsItemCode": {
+        "enum": [
+          "missing",
+          "missing_field",
+          "invalid",
+          "already_exists",
+          "unprocessable",
+          "custom"
+        ],
+        "type": "string",
+        "description": "Machine-readable error code",
+        "x-ms-enum": {
+          "name": "AgentAutomationsGetRepoAutomationConfiguration404ResponseErrorsItemCode",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "missing",
+              "name": "Missing"
+            },
+            {
+              "value": "missing_field",
+              "name": "MissingField"
+            },
+            {
+              "value": "invalid",
+              "name": "Invalid"
+            },
+            {
+              "value": "already_exists",
+              "name": "AlreadyExists"
+            },
+            {
+              "value": "unprocessable",
+              "name": "Unprocessable"
+            },
+            {
+              "value": "custom",
+              "name": "Custom"
+            }
+          ]
+        }
+      },
+      "AgentAutomationsGetRepoAutomationConfiguration503ResponseErrorsItemCode": {
+        "enum": [
+          "missing",
+          "missing_field",
+          "invalid",
+          "already_exists",
+          "unprocessable",
+          "custom"
+        ],
+        "type": "string",
+        "description": "Machine-readable error code",
+        "x-ms-enum": {
+          "name": "AgentAutomationsGetRepoAutomationConfiguration503ResponseErrorsItemCode",
           "modelAsString": false,
           "values": [
             {
