@@ -23,7 +23,7 @@ namespace Soenneker.GitHub.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The lowest severity level at which code quality reviews need to be resolved before commits can be merged.</summary>
+        /// <summary>The lowest severity of code quality findings that must be fixed or dismissed before merging. &quot;All&quot; also includes findings without a severity.</summary>
         public global::Soenneker.GitHub.OpenApiClient.Models.RepositoryRuleCodeQualityParametersSeverity? Severity { get => _explicitNullValueSeverity; set { _explicitNullValueSeverity = value; AdditionalData?.Remove("severity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("severity"); else _explicitNullProperties?.Remove("severity"); } }
         private global::Soenneker.GitHub.OpenApiClient.Models.RepositoryRuleCodeQualityParametersSeverity? _explicitNullValueSeverity = default!;
         /// <summary>

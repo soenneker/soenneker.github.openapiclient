@@ -28,6 +28,8 @@ namespace Soenneker.GitHub.OpenApiClient.Models
             else if (parseNode.GetChildNode("budget_product_sku") is { } nullNodeBudgetProductSku && nullNodeBudgetProductSku.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BudgetProductSku = null;
             if (parseNode.GetChildNode("budget_scope") is null) { _explicitNullValueBudgetScope = default!; _explicitNullProperties?.Remove("budget_scope"); }
             else if (parseNode.GetChildNode("budget_scope") is { } nullNodeBudgetScope && nullNodeBudgetScope.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BudgetScope = null;
+            if (parseNode.GetChildNode("budget_thresholds") is null) { _explicitNullValueBudgetThresholds = default!; _explicitNullProperties?.Remove("budget_thresholds"); }
+            else if (parseNode.GetChildNode("budget_thresholds") is { } nullNodeBudgetThresholds && nullNodeBudgetThresholds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BudgetThresholds = null;
             if (parseNode.GetChildNode("budget_type") is null) { _explicitNullValueBudgetType = default!; _explicitNullProperties?.Remove("budget_type"); }
             else if (parseNode.GetChildNode("budget_type") is { } nullNodeBudgetType && nullNodeBudgetType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BudgetType = null;
             if (parseNode.GetChildNode("consumed_amount") is null) { _explicitNullValueConsumedAmount = default!; _explicitNullProperties?.Remove("consumed_amount"); }
@@ -57,7 +59,7 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         /// <summary>The budget amount limit in whole dollars. For license-based products, this represents the number of licenses.</summary>
         public int? BudgetAmount { get => _explicitNullValueBudgetAmount; set { _explicitNullValueBudgetAmount = value; AdditionalData?.Remove("budget_amount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("budget_amount"); else _explicitNullProperties?.Remove("budget_amount"); } }
         private int? _explicitNullValueBudgetAmount = default!;
-        /// <summary>The name of the entity for the budget (enterprise does not require a name).</summary>
+        /// <summary>For organization scope, the organization login; for repository scope, the owner/repository name; and for cost_center and multi_user_cost_center scopes, the cost center UUID. Enterprise scope does not include a name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BudgetEntityName { get => _explicitNullValueBudgetEntityName; set { _explicitNullValueBudgetEntityName = value; AdditionalData?.Remove("budget_entity_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("budget_entity_name"); else _explicitNullProperties?.Remove("budget_entity_name"); } }
@@ -80,6 +82,16 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         /// <summary>The scope of the budget</summary>
         public global::Soenneker.GitHub.OpenApiClient.Models.BudgetBudgetScope? BudgetScope { get => _explicitNullValueBudgetScope; set { _explicitNullValueBudgetScope = value; AdditionalData?.Remove("budget_scope"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("budget_scope"); else _explicitNullProperties?.Remove("budget_scope"); } }
         private global::Soenneker.GitHub.OpenApiClient.Models.BudgetBudgetScope? _explicitNullValueBudgetScope = default!;
+        /// <summary>The number of users who reached each consumption threshold, keyed by threshold percentage.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.GitHub.OpenApiClient.Models.BudgetBudgetThresholdsProperty? BudgetThresholds { get => _explicitNullValueBudgetThresholds; set { _explicitNullValueBudgetThresholds = value; AdditionalData?.Remove("budget_thresholds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("budget_thresholds"); else _explicitNullProperties?.Remove("budget_thresholds"); } }
+        private global::Soenneker.GitHub.OpenApiClient.Models.BudgetBudgetThresholdsProperty? _explicitNullValueBudgetThresholds = default!;
+#nullable restore
+#else
+        public global::Soenneker.GitHub.OpenApiClient.Models.BudgetBudgetThresholdsProperty BudgetThresholds { get => _explicitNullValueBudgetThresholds; set { _explicitNullValueBudgetThresholds = value; AdditionalData?.Remove("budget_thresholds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("budget_thresholds"); else _explicitNullProperties?.Remove("budget_thresholds"); } }
+        private global::Soenneker.GitHub.OpenApiClient.Models.BudgetBudgetThresholdsProperty _explicitNullValueBudgetThresholds = default!;
+#endif
         /// <summary>The type of pricing for the budget</summary>
         public global::Soenneker.GitHub.OpenApiClient.Models.BudgetBudgetType? BudgetType { get => _explicitNullValueBudgetType; set { _explicitNullValueBudgetType = value; AdditionalData?.Remove("budget_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("budget_type"); else _explicitNullProperties?.Remove("budget_type"); } }
         private global::Soenneker.GitHub.OpenApiClient.Models.BudgetBudgetType? _explicitNullValueBudgetType = default!;
@@ -135,13 +147,14 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "budget_alerting", n => { BudgetAlerting = n.GetObjectValue<global::Soenneker.GitHub.OpenApiClient.Models.BudgetBudgetAlerting>(global::Soenneker.GitHub.OpenApiClient.Models.BudgetBudgetAlerting.CreateFromDiscriminatorValue); } },
                 { "budget_amount", n => { BudgetAmount = n.GetIntValue(); } },
                 { "budget_entity_name", n => { BudgetEntityName = n.GetStringValue(); } },
                 { "budget_product_sku", n => { BudgetProductSku = n.GetStringValue(); } },
                 { "budget_scope", n => { var parsed = n.GetEnumValue<global::Soenneker.GitHub.OpenApiClient.Models.BudgetBudgetScope>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueBudgetScope = default; _explicitNullProperties?.Remove("budget_scope"); AdditionalData["budget_scope"] = unknown; } else { BudgetScope = parsed; AdditionalData.Remove("budget_scope"); } } },
+                { "budget_thresholds", n => { BudgetThresholds = n.GetObjectValue<global::Soenneker.GitHub.OpenApiClient.Models.BudgetBudgetThresholdsProperty>(global::Soenneker.GitHub.OpenApiClient.Models.BudgetBudgetThresholdsProperty.CreateFromDiscriminatorValue); } },
                 { "budget_type", n => { var parsed = n.GetEnumValue<global::Soenneker.GitHub.OpenApiClient.Models.BudgetBudgetType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueBudgetType = default; _explicitNullProperties?.Remove("budget_type"); AdditionalData["budget_type"] = unknown; } else { BudgetType = parsed; AdditionalData.Remove("budget_type"); } } },
                 { "consumed_amount", n => { ConsumedAmount = n.GetDoubleValue(); } },
                 { "expires_at", n => { ExpiresAt = n.GetDateValue(); } },
@@ -162,6 +175,7 @@ namespace Soenneker.GitHub.OpenApiClient.Models
             writer.WriteStringValue("budget_entity_name", BudgetEntityName);
             writer.WriteStringValue("budget_product_sku", BudgetProductSku);
             writer.WriteEnumValue<global::Soenneker.GitHub.OpenApiClient.Models.BudgetBudgetScope>("budget_scope", BudgetScope);
+            writer.WriteObjectValue<global::Soenneker.GitHub.OpenApiClient.Models.BudgetBudgetThresholdsProperty>("budget_thresholds", BudgetThresholds);
             writer.WriteEnumValue<global::Soenneker.GitHub.OpenApiClient.Models.BudgetBudgetType>("budget_type", BudgetType);
             writer.WriteDoubleValue("consumed_amount", ConsumedAmount);
             writer.WriteDateValue("expires_at", ExpiresAt);

@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.GitHub.OpenApiClient.Repos.Item.Item.CodeScanning.AgenticAutofixes;
 using Soenneker.GitHub.OpenApiClient.Repos.Item.Item.CodeScanning.AiScan;
 using Soenneker.GitHub.OpenApiClient.Repos.Item.Item.CodeScanning.Alerts;
 using Soenneker.GitHub.OpenApiClient.Repos.Item.Item.CodeScanning.Analyses;
@@ -20,6 +21,11 @@ namespace Soenneker.GitHub.OpenApiClient.Repos.Item.Item.CodeScanning
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CodeScanningRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The agenticAutofixes property</summary>
+        public global::Soenneker.GitHub.OpenApiClient.Repos.Item.Item.CodeScanning.AgenticAutofixes.AgenticAutofixesRequestBuilder AgenticAutofixes
+        {
+            get => new global::Soenneker.GitHub.OpenApiClient.Repos.Item.Item.CodeScanning.AgenticAutofixes.AgenticAutofixesRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The aiScan property</summary>
         public global::Soenneker.GitHub.OpenApiClient.Repos.Item.Item.CodeScanning.AiScan.AiScanRequestBuilder AiScan
         {

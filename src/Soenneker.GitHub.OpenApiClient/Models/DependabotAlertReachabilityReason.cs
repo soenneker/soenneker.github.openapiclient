@@ -63,5 +63,9 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         #pragma warning disable CS1591
         PotentiallyReachableVulnerabilityNotReviewable,
         #pragma warning restore CS1591
+        [EnumMember(Value = "potentially_reachable_minified_files_function")]
+        #pragma warning disable CS1591
+        PotentiallyReachableMinifiedFilesFunction,
+        #pragma warning restore CS1591
     }
 }
