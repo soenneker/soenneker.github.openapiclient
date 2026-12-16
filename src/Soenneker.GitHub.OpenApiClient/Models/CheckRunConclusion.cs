@@ -36,5 +36,9 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         #pragma warning disable CS1591
         ActionRequired,
         #pragma warning restore CS1591
+        [EnumMember(Value = "stale")]
+        #pragma warning disable CS1591
+        Stale,
+        #pragma warning restore CS1591
     }
 }

@@ -22,6 +22,8 @@ namespace Soenneker.GitHub.OpenApiClient.Models
             else if (parseNode.GetChildNode("pr_scan") is { } nullNodePrScan && nullNodePrScan.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PrScan = null;
             if (parseNode.GetChildNode("repository_scan") is null) { _explicitNullValueRepositoryScan = default!; _explicitNullProperties?.Remove("repository_scan"); }
             else if (parseNode.GetChildNode("repository_scan") is { } nullNodeRepositoryScan && nullNodeRepositoryScan.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RepositoryScan = null;
+            if (parseNode.GetChildNode("scheduled_repository_scan") is null) { _explicitNullValueScheduledRepositoryScan = default!; _explicitNullProperties?.Remove("scheduled_repository_scan"); }
+            else if (parseNode.GetChildNode("scheduled_repository_scan") is { } nullNodeScheduledRepositoryScan && nullNodeScheduledRepositoryScan.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ScheduledRepositoryScan = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -32,6 +34,9 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         /// <summary>Whether the full repository AI Scan is enabled for the repository.</summary>
         public global::Soenneker.GitHub.OpenApiClient.Models.CodeScanningAiScanEnablementRepositoryScan? RepositoryScan { get => _explicitNullValueRepositoryScan; set { _explicitNullValueRepositoryScan = value; AdditionalData?.Remove("repository_scan"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repository_scan"); else _explicitNullProperties?.Remove("repository_scan"); } }
         private global::Soenneker.GitHub.OpenApiClient.Models.CodeScanningAiScanEnablementRepositoryScan? _explicitNullValueRepositoryScan = default!;
+        /// <summary>Whether the default branch is rescanned with AI Scan on a weekly schedule. Each scan uses AI credits.</summary>
+        public global::Soenneker.GitHub.OpenApiClient.Models.CodeScanningAiScanEnablementScheduledRepositoryScan? ScheduledRepositoryScan { get => _explicitNullValueScheduledRepositoryScan; set { _explicitNullValueScheduledRepositoryScan = value; AdditionalData?.Remove("scheduled_repository_scan"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scheduled_repository_scan"); else _explicitNullProperties?.Remove("scheduled_repository_scan"); } }
+        private global::Soenneker.GitHub.OpenApiClient.Models.CodeScanningAiScanEnablementScheduledRepositoryScan? _explicitNullValueScheduledRepositoryScan = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitHub.OpenApiClient.Models.CodeScanningAiScanEnablement"/> and sets the default values.
         /// </summary>
@@ -59,6 +64,7 @@ namespace Soenneker.GitHub.OpenApiClient.Models
             {
                 { "pr_scan", n => { var parsed = n.GetEnumValue<global::Soenneker.GitHub.OpenApiClient.Models.CodeScanningAiScanEnablementPrScan>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePrScan = default; _explicitNullProperties?.Remove("pr_scan"); AdditionalData["pr_scan"] = unknown; } else { PrScan = parsed; AdditionalData.Remove("pr_scan"); } } },
                 { "repository_scan", n => { var parsed = n.GetEnumValue<global::Soenneker.GitHub.OpenApiClient.Models.CodeScanningAiScanEnablementRepositoryScan>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRepositoryScan = default; _explicitNullProperties?.Remove("repository_scan"); AdditionalData["repository_scan"] = unknown; } else { RepositoryScan = parsed; AdditionalData.Remove("repository_scan"); } } },
+                { "scheduled_repository_scan", n => { var parsed = n.GetEnumValue<global::Soenneker.GitHub.OpenApiClient.Models.CodeScanningAiScanEnablementScheduledRepositoryScan>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueScheduledRepositoryScan = default; _explicitNullProperties?.Remove("scheduled_repository_scan"); AdditionalData["scheduled_repository_scan"] = unknown; } else { ScheduledRepositoryScan = parsed; AdditionalData.Remove("scheduled_repository_scan"); } } },
             };
         }
         /// <summary>
@@ -70,6 +76,7 @@ namespace Soenneker.GitHub.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.GitHub.OpenApiClient.Models.CodeScanningAiScanEnablementPrScan>("pr_scan", PrScan);
             writer.WriteEnumValue<global::Soenneker.GitHub.OpenApiClient.Models.CodeScanningAiScanEnablementRepositoryScan>("repository_scan", RepositoryScan);
+            writer.WriteEnumValue<global::Soenneker.GitHub.OpenApiClient.Models.CodeScanningAiScanEnablementScheduledRepositoryScan>("scheduled_repository_scan", ScheduledRepositoryScan);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

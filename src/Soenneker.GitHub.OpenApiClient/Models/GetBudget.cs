@@ -58,7 +58,7 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         /// <summary>The budget amount in whole dollars. For license-based products, this represents the number of licenses.</summary>
         public int? BudgetAmount { get => _explicitNullValueBudgetAmount; set { _explicitNullValueBudgetAmount = value; AdditionalData?.Remove("budget_amount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("budget_amount"); else _explicitNullProperties?.Remove("budget_amount"); } }
         private int? _explicitNullValueBudgetAmount = default!;
-        /// <summary>For organization scope, the organization login; for repository scope, the owner/repository name; and for cost_center and multi_user_cost_center scopes, the cost center UUID.</summary>
+        /// <summary>The name of the entity to apply the budget to</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BudgetEntityName { get => _explicitNullValueBudgetEntityName; set { _explicitNullValueBudgetEntityName = value; AdditionalData?.Remove("budget_entity_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("budget_entity_name"); else _explicitNullProperties?.Remove("budget_entity_name"); } }
