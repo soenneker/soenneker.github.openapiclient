@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.GitHub.OpenApiClient.Repos.Item.Item.Dependabot.Alerts;
 using Soenneker.GitHub.OpenApiClient.Repos.Item.Item.Dependabot.RunnerSettings;
 using Soenneker.GitHub.OpenApiClient.Repos.Item.Item.Dependabot.Secrets;
+using Soenneker.GitHub.OpenApiClient.Repos.Item.Item.Dependabot.Updates;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -31,6 +32,11 @@ namespace Soenneker.GitHub.OpenApiClient.Repos.Item.Item.Dependabot
         public global::Soenneker.GitHub.OpenApiClient.Repos.Item.Item.Dependabot.Secrets.SecretsRequestBuilder Secrets
         {
             get => new global::Soenneker.GitHub.OpenApiClient.Repos.Item.Item.Dependabot.Secrets.SecretsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The updates property</summary>
+        public global::Soenneker.GitHub.OpenApiClient.Repos.Item.Item.Dependabot.Updates.UpdatesRequestBuilder Updates
+        {
+            get => new global::Soenneker.GitHub.OpenApiClient.Repos.Item.Item.Dependabot.Updates.UpdatesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitHub.OpenApiClient.Repos.Item.Item.Dependabot.DependabotRequestBuilder"/> and sets the default values.

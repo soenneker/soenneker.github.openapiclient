@@ -237,9 +237,9 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         public string PushProtectionBypassRequestReviewerComment { get => _explicitNullValuePushProtectionBypassRequestReviewerComment; set { _explicitNullValuePushProtectionBypassRequestReviewerComment = value; AdditionalData?.Remove("push_protection_bypass_request_reviewer_comment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("push_protection_bypass_request_reviewer_comment"); else _explicitNullProperties?.Remove("push_protection_bypass_request_reviewer_comment"); } }
         private string _explicitNullValuePushProtectionBypassRequestReviewerComment = default!;
 #endif
-        /// <summary>**Required when the `state` is `resolved`.** The reason for resolving the alert.</summary>
-        public global::Soenneker.GitHub.OpenApiClient.Models.SecretScanningAlertResolution? Resolution { get => _explicitNullValueResolution; set { _explicitNullValueResolution = value; AdditionalData?.Remove("resolution"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("resolution"); else _explicitNullProperties?.Remove("resolution"); } }
-        private global::Soenneker.GitHub.OpenApiClient.Models.SecretScanningAlertResolution? _explicitNullValueResolution = default!;
+        /// <summary>The reason the alert was resolved, or `null` if the alert is open.Only GitHub can set `pattern_edited`, `pattern_deleted`, or `hidden_by_config`.</summary>
+        public global::Soenneker.GitHub.OpenApiClient.Models.SecretScanningAlertResolutionResponse? Resolution { get => _explicitNullValueResolution; set { _explicitNullValueResolution = value; AdditionalData?.Remove("resolution"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("resolution"); else _explicitNullProperties?.Remove("resolution"); } }
+        private global::Soenneker.GitHub.OpenApiClient.Models.SecretScanningAlertResolutionResponse? _explicitNullValueResolution = default!;
         /// <summary>An optional comment to resolve an alert.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -356,7 +356,7 @@ namespace Soenneker.GitHub.OpenApiClient.Models
                 { "push_protection_bypassed", n => { PushProtectionBypassed = n.GetBoolValue(); } },
                 { "push_protection_bypassed_at", n => { PushProtectionBypassedAt = n.GetDateTimeOffsetValue(); } },
                 { "push_protection_bypassed_by", n => { PushProtectionBypassedBy = n.GetObjectValue<global::Soenneker.GitHub.OpenApiClient.Models.NullableSimpleUser>(global::Soenneker.GitHub.OpenApiClient.Models.NullableSimpleUser.CreateFromDiscriminatorValue); } },
-                { "resolution", n => { var parsed = n.GetEnumValue<global::Soenneker.GitHub.OpenApiClient.Models.SecretScanningAlertResolution>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueResolution = default; _explicitNullProperties?.Remove("resolution"); AdditionalData["resolution"] = unknown; } else { Resolution = parsed; AdditionalData.Remove("resolution"); } } },
+                { "resolution", n => { var parsed = n.GetEnumValue<global::Soenneker.GitHub.OpenApiClient.Models.SecretScanningAlertResolutionResponse>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueResolution = default; _explicitNullProperties?.Remove("resolution"); AdditionalData["resolution"] = unknown; } else { Resolution = parsed; AdditionalData.Remove("resolution"); } } },
                 { "resolution_comment", n => { ResolutionComment = n.GetStringValue(); } },
                 { "resolved_at", n => { ResolvedAt = n.GetDateTimeOffsetValue(); } },
                 { "resolved_by", n => { ResolvedBy = n.GetObjectValue<global::Soenneker.GitHub.OpenApiClient.Models.NullableSimpleUser>(global::Soenneker.GitHub.OpenApiClient.Models.NullableSimpleUser.CreateFromDiscriminatorValue); } },
@@ -395,7 +395,7 @@ namespace Soenneker.GitHub.OpenApiClient.Models
             writer.WriteStringValue("push_protection_bypass_request_html_url", PushProtectionBypassRequestHtmlUrl);
             writer.WriteObjectValue<global::Soenneker.GitHub.OpenApiClient.Models.NullableSimpleUser>("push_protection_bypass_request_reviewer", PushProtectionBypassRequestReviewer);
             writer.WriteStringValue("push_protection_bypass_request_reviewer_comment", PushProtectionBypassRequestReviewerComment);
-            writer.WriteEnumValue<global::Soenneker.GitHub.OpenApiClient.Models.SecretScanningAlertResolution>("resolution", Resolution);
+            writer.WriteEnumValue<global::Soenneker.GitHub.OpenApiClient.Models.SecretScanningAlertResolutionResponse>("resolution", Resolution);
             writer.WriteStringValue("resolution_comment", ResolutionComment);
             writer.WriteDateTimeOffsetValue("resolved_at", ResolvedAt);
             writer.WriteObjectValue<global::Soenneker.GitHub.OpenApiClient.Models.NullableSimpleUser>("resolved_by", ResolvedBy);

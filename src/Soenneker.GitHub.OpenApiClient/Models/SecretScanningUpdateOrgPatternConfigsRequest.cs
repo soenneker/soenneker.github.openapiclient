@@ -27,7 +27,7 @@ namespace Soenneker.GitHub.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Pattern settings for custom patterns.</summary>
+        /// <summary>Settings for custom patterns. `token_type`, `push_protection_setting`, and a non-empty `custom_pattern_version` are required for each pattern.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.GitHub.OpenApiClient.Models.SecretScanningUpdateOrgPatternConfigsRequestCustomPatternSettingsItem>? CustomPatternSettings { get => _explicitNullValueCustomPatternSettings; set { _explicitNullValueCustomPatternSettings = value; AdditionalData?.Remove("custom_pattern_settings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_pattern_settings"); else _explicitNullProperties?.Remove("custom_pattern_settings"); } }
@@ -47,7 +47,7 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         public string PatternConfigVersion { get => _explicitNullValuePatternConfigVersion; set { _explicitNullValuePatternConfigVersion = value; AdditionalData?.Remove("pattern_config_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pattern_config_version"); else _explicitNullProperties?.Remove("pattern_config_version"); } }
         private string _explicitNullValuePatternConfigVersion = default!;
 #endif
-        /// <summary>Pattern settings for provider patterns.</summary>
+        /// <summary>Settings for provider patterns. `token_type` and `push_protection_setting` are required for each pattern.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.GitHub.OpenApiClient.Models.SecretScanningUpdateOrgPatternConfigsRequestProviderPatternSettingsItem>? ProviderPatternSettings { get => _explicitNullValueProviderPatternSettings; set { _explicitNullValueProviderPatternSettings = value; AdditionalData?.Remove("provider_pattern_settings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("provider_pattern_settings"); else _explicitNullProperties?.Remove("provider_pattern_settings"); } }

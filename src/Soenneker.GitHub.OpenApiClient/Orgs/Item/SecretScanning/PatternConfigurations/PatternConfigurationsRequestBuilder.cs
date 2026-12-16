@@ -62,7 +62,7 @@ namespace Soenneker.GitHub.OpenApiClient.Orgs.Item.SecretScanning.PatternConfigu
             return await RequestAdapter.SendAsync<global::Soenneker.GitHub.OpenApiClient.Models.SecretScanningPatternConfiguration>(requestInfo, global::Soenneker.GitHub.OpenApiClient.Models.SecretScanningPatternConfiguration.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the secret scanning pattern configurations for an organization.Personal access tokens (classic) need the `write:org` scope to use this endpoint.
+        /// Updates the secret scanning pattern configurations for an organization.At least one of `provider_pattern_settings` or `custom_pattern_settings` must be a non-empty array.Omit `pattern_config_version` when creating a configuration. When updating an existing configuration, provide its current `pattern_config_version`.Personal access tokens (classic) need the `write:org` scope to use this endpoint.
         /// API method documentation <see href="https://docs.github.com/rest/secret-scanning/push-protection#update-organization-pattern-configurations" />
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitHub.OpenApiClient.Models.SecretScanningUpdateOrgPatternConfigs200Response"/></returns>
@@ -117,7 +117,7 @@ namespace Soenneker.GitHub.OpenApiClient.Orgs.Item.SecretScanning.PatternConfigu
             return requestInfo;
         }
         /// <summary>
-        /// Updates the secret scanning pattern configurations for an organization.Personal access tokens (classic) need the `write:org` scope to use this endpoint.
+        /// Updates the secret scanning pattern configurations for an organization.At least one of `provider_pattern_settings` or `custom_pattern_settings` must be a non-empty array.Omit `pattern_config_version` when creating a configuration. When updating an existing configuration, provide its current `pattern_config_version`.Personal access tokens (classic) need the `write:org` scope to use this endpoint.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
