@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.GitHub.OpenApiClient.Enterprises.Item.Copilot.Policies.CodeReview;
 using Soenneker.GitHub.OpenApiClient.Enterprises.Item.Copilot.Policies.Coding_agent;
+using Soenneker.GitHub.OpenApiClient.Enterprises.Item.Copilot.Policies.Copilot_in_the_cloud;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -25,6 +26,11 @@ namespace Soenneker.GitHub.OpenApiClient.Enterprises.Item.Copilot.Policies
         public global::Soenneker.GitHub.OpenApiClient.Enterprises.Item.Copilot.Policies.Coding_agent.Coding_agentRequestBuilder Coding_agent
         {
             get => new global::Soenneker.GitHub.OpenApiClient.Enterprises.Item.Copilot.Policies.Coding_agent.Coding_agentRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The copilot_in_the_cloud property</summary>
+        public global::Soenneker.GitHub.OpenApiClient.Enterprises.Item.Copilot.Policies.Copilot_in_the_cloud.Copilot_in_the_cloudRequestBuilder Copilot_in_the_cloud
+        {
+            get => new global::Soenneker.GitHub.OpenApiClient.Enterprises.Item.Copilot.Policies.Copilot_in_the_cloud.Copilot_in_the_cloudRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitHub.OpenApiClient.Enterprises.Item.Copilot.Policies.PoliciesRequestBuilder"/> and sets the default values.

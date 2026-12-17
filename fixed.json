@@ -8541,6 +8541,227 @@
         }
       }
     },
+    "/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud": {
+      "put": {
+        "tags": [
+          "copilot"
+        ],
+        "summary": "Set the Copilot in the cloud policy for an enterprise",
+        "description": "Sets the Copilot in the cloud policy for an enterprise.\n\nEnterprise owners and users with \u0060write_enterprise_ai_controls\u0060 can set the policy.\n\nOAuth app tokens and personal access tokens (classic) need either the \u0060admin:enterprise\u0060 or \u0060copilot\u0060\nscopes to use this endpoint.\n\u0060manage_billing:copilot\u0060 alone is insufficient. Fine-grained personal access tokens are not\nsupported. Policy changes propagate asynchronously.",
+        "externalDocs": {
+          "description": "API method documentation",
+          "url": "https://docs.github.com/rest/copilot/copilot-coding-agent-management#set-the-copilot-in-the-cloud-policy-for-an-enterprise"
+        },
+        "operationId": "CopilotSetEnterpriseCopilotInTheCloudPolicy",
+        "parameters": [
+          {
+            "name": "enterprise",
+            "in": "path",
+            "description": "The slug version of the enterprise name.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CopilotSetEnterpriseCopilotInTheCloudPolicyRequest"
+              },
+              "examples": {
+                "default": {
+                  "value": {
+                    "policy_state": "enabled_for_selected_orgs"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/no_content"
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/requires_authentication"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not_found"
+          },
+          "422": {
+            "$ref": "#/components/responses/validation_failed_simple"
+          }
+        },
+        "x-github": {
+          "enabledForGitHubApps": true,
+          "category": "copilot",
+          "subcategory": "copilot-coding-agent-management"
+        }
+      }
+    },
+    "/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations": {
+      "post": {
+        "tags": [
+          "copilot"
+        ],
+        "summary": "Add organizations to the enterprise Copilot in the cloud policy",
+        "description": "Enables Copilot in the cloud for the specified organizations within the enterprise.\n\nThe policy must be set to \u0060enabled_for_selected_orgs\u0060. Specify organization logins, custom-property\nfilters, or both. Filters match explicitly stored values, not inherited defaults, and select\norganizations once without synchronizing future changes.\n\nFilters select only matching organizations that have Copilot enabled. Every listed organization\nlogin must belong to the enterprise and have Copilot enabled. If any listed organization is\nineligible, the request returns \u0060422\u0060 and changes no organizations.\nEnterprise owners and users with \u0060write_enterprise_ai_controls\u0060 can use this endpoint.\n\nOAuth app tokens and personal access tokens (classic) need either the \u0060admin:enterprise\u0060 or \u0060copilot\u0060\nscopes to use this endpoint.\n\u0060manage_billing:copilot\u0060 alone is insufficient. Fine-grained personal access tokens are not\nsupported. Audit log events and user settings cache updates are asynchronous.",
+        "externalDocs": {
+          "description": "API method documentation",
+          "url": "https://docs.github.com/rest/copilot/copilot-coding-agent-management#add-organizations-to-the-enterprise-copilot-in-the-cloud-policy"
+        },
+        "operationId": "CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicy",
+        "parameters": [
+          {
+            "name": "enterprise",
+            "in": "path",
+            "description": "The slug version of the enterprise name.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest"
+              },
+              "examples": {
+                "default": {
+                  "value": {
+                    "organizations": [
+                      "my-org"
+                    ],
+                    "custom_properties": [
+                      {
+                        "property_name": "department",
+                        "values": [
+                          "engineering",
+                          "security"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/no_content"
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/requires_authentication"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not_found"
+          },
+          "422": {
+            "$ref": "#/components/responses/validation_failed_simple"
+          }
+        },
+        "x-github": {
+          "enabledForGitHubApps": true,
+          "category": "copilot",
+          "subcategory": "copilot-coding-agent-management"
+        }
+      },
+      "delete": {
+        "tags": [
+          "copilot"
+        ],
+        "summary": "Remove organizations from the enterprise Copilot in the cloud policy",
+        "description": "Disables Copilot in the cloud for the specified organizations within the enterprise.\n\nThe policy must be set to \u0060enabled_for_selected_orgs\u0060. Specify organization logins, custom-property\nfilters, or both. Filters match explicitly stored values, not inherited defaults, and select\norganizations once without synchronizing future changes.\n\nFilters select only matching organizations that have Copilot enabled. Every listed organization\nlogin must belong to the enterprise and have Copilot enabled. If any listed organization is\nineligible, the request returns \u0060422\u0060 and changes no organizations.\nEnterprise owners and users with \u0060write_enterprise_ai_controls\u0060 can use this endpoint.\n\nOAuth app tokens and personal access tokens (classic) need either the \u0060admin:enterprise\u0060 or \u0060copilot\u0060\nscopes to use this endpoint.\n\u0060manage_billing:copilot\u0060 alone is insufficient. Fine-grained personal access tokens are not\nsupported. Audit log events and user settings cache updates are asynchronous.",
+        "externalDocs": {
+          "description": "API method documentation",
+          "url": "https://docs.github.com/rest/copilot/copilot-coding-agent-management#remove-organizations-from-the-enterprise-copilot-in-the-cloud-policy"
+        },
+        "operationId": "CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicy",
+        "parameters": [
+          {
+            "name": "enterprise",
+            "in": "path",
+            "description": "The slug version of the enterprise name.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest"
+              },
+              "examples": {
+                "default": {
+                  "value": {
+                    "organizations": [
+                      "my-org"
+                    ],
+                    "custom_properties": [
+                      {
+                        "property_name": "department",
+                        "values": [
+                          "engineering",
+                          "security"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/no_content"
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/requires_authentication"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not_found"
+          },
+          "422": {
+            "$ref": "#/components/responses/validation_failed_simple"
+          }
+        },
+        "x-github": {
+          "enabledForGitHubApps": true,
+          "category": "copilot",
+          "subcategory": "copilot-coding-agent-management"
+        }
+      }
+    },
     "/enterprises/{enterprise}/dependabot/alerts": {
       "get": {
         "tags": [
@@ -154361,6 +154582,68 @@
           }
         }
       },
+      "CopilotSetEnterpriseCopilotInTheCloudPolicyRequest": {
+        "required": [
+          "policy_state"
+        ],
+        "type": "object",
+        "properties": {
+          "policy_state": {
+            "$ref": "#/components/schemas/CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest": {
+        "minProperties": 1,
+        "type": "object",
+        "properties": {
+          "organizations": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "description": "Organization logins within this enterprise that have Copilot enabled."
+          },
+          "custom_properties": {
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem"
+            },
+            "description": "One-time filters; organizations matching any filter or login are selected."
+          }
+        },
+        "additionalProperties": false
+      },
+      "CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest": {
+        "minProperties": 1,
+        "type": "object",
+        "properties": {
+          "organizations": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "description": "Organization logins within this enterprise that have Copilot enabled."
+          },
+          "custom_properties": {
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem"
+            },
+            "description": "One-time filters; organizations matching any filter or login are selected."
+          }
+        },
+        "additionalProperties": false
+      },
       "DependabotUpdateRepositoryAccessForEnterpriseRequest": {
         "type": "object",
         "properties": {
@@ -172697,6 +172980,56 @@
             "description": "The values of the custom property to match."
           }
         }
+      },
+      "CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem": {
+        "required": [
+          "property_name",
+          "values"
+        ],
+        "type": "object",
+        "properties": {
+          "property_name": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The custom property name."
+          },
+          "values": {
+            "maxItems": 200,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "description": "Match any of these custom property values."
+          }
+        },
+        "additionalProperties": false
+      },
+      "CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem": {
+        "required": [
+          "property_name",
+          "values"
+        ],
+        "type": "object",
+        "properties": {
+          "property_name": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The custom property name."
+          },
+          "values": {
+            "maxItems": 200,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "description": "Match any of these custom property values."
+          }
+        },
+        "additionalProperties": false
       },
       "GistsCreateRequestFiles": {
         "type": "object",
@@ -200094,6 +200427,38 @@
             {
               "value": "configured_by_org_admins",
               "name": "ConfiguredByOrgAdmins"
+            }
+          ]
+        }
+      },
+      "CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState": {
+        "enum": [
+          "enabled_for_all_orgs",
+          "disabled_for_all_orgs",
+          "configured_by_org_admins",
+          "enabled_for_selected_orgs"
+        ],
+        "type": "string",
+        "description": "The enterprise\u0027s Copilot in the cloud policy.",
+        "x-ms-enum": {
+          "name": "CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "enabled_for_all_orgs",
+              "name": "EnabledForAllOrgs"
+            },
+            {
+              "value": "disabled_for_all_orgs",
+              "name": "DisabledForAllOrgs"
+            },
+            {
+              "value": "configured_by_org_admins",
+              "name": "ConfiguredByOrgAdmins"
+            },
+            {
+              "value": "enabled_for_selected_orgs",
+              "name": "EnabledForSelectedOrgs"
             }
           ]
         }
@@ -269207,6 +269572,99 @@
         }
       }
     },
+    "code-scanning-analysis-completed": {
+      "post": {
+        "summary": "This event occurs when GitHub finishes processing an uploaded SARIF file. For successful processing, the resulting code scanning analyses and alerts are available through the API.\n\nTo subscribe to this event, a GitHub App must have at least read-level access for the \u0022Code scanning alerts\u0022 repository permission.\n\n\u003E [!NOTE]\n\u003E The \u0060code_scanning_analysis\u0060 webhook event is currently in public preview and subject to change.",
+        "description": "Processing of an uploaded SARIF file completed successfully or with processing errors.",
+        "operationId": "code-scanning-analysis/completed",
+        "externalDocs": {
+          "url": "https://docs.github.com/webhooks/webhook-events-and-payloads#code_scanning_analysis"
+        },
+        "parameters": [
+          {
+            "name": "User-Agent",
+            "in": "header",
+            "example": "GitHub-Hookshot/123abc",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Github-Hook-Id",
+            "in": "header",
+            "example": 12312312,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Github-Event",
+            "in": "header",
+            "example": "code_scanning_analysis",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Github-Hook-Installation-Target-Id",
+            "in": "header",
+            "example": 123123,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Github-Hook-Installation-Target-Type",
+            "in": "header",
+            "example": "repository",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-GitHub-Delivery",
+            "in": "header",
+            "example": "0b989ba4-242f-11e5-81e1-c7b6966d2516",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Hub-Signature-256",
+            "in": "header",
+            "example": "sha256=6dcb09b5b57875f334f61aebed695e2e4193db5e",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/webhook-code-scanning-analysis-completed"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Return a 200 status to indicate that the data was received successfully"
+          }
+        },
+        "x-github": {
+          "githubCloudOnly": false,
+          "category": "webhooks",
+          "subcategory": "code_scanning_analysis",
+          "supported-webhook-types": [
+            "repository",
+            "organization",
+            "app"
+          ]
+        }
+      }
+    },
     "commit-comment-created": {
       "post": {
         "summary": "This event occurs when there is activity relating to commit comments. For more information about commit comments, see \u0022[Commenting on a pull request](https://docs.github.com/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/commenting-on-a-pull-request).\u0022 For information about the APIs to manage commit comments, see [the GraphQL API documentation](https://docs.github.com/graphql/reference/objects#commitcomment) or \u0022[Commit comments](https://docs.github.com/rest/commits/comments)\u0022 in the REST API documentation.\n\nFor activity relating to comments on pull request reviews, use the \u0060pull_request_review_comment\u0060 event. For activity relating to issue comments, use the \u0060issue_comment\u0060 event. For activity relating to discussion comments, use the \u0060discussion_comment\u0060 event.\n\nTo subscribe to this event, a GitHub App must have at least read-level access for the \u0022Contents\u0022 repository permission.",
@@ -299912,6 +300370,37 @@
         }
       }
     },
+    "WebhookCodeScanningAnalysisCompleted": {
+      "title": "code_scanning_analysis completed event",
+      "required": [
+        "action",
+        "code_scanning_analysis"
+      ],
+      "type": "object",
+      "properties": {
+        "action": {
+          "$ref": "#/components/schemas/CompletedAction"
+        },
+        "code_scanning_analysis": {
+          "$ref": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysis"
+        },
+        "repository": {
+          "$ref": "#/components/schemas/RepositoryWebhooks"
+        },
+        "enterprise": {
+          "$ref": "#/components/schemas/EnterpriseWebhooks"
+        },
+        "installation": {
+          "$ref": "#/components/schemas/SimpleInstallation"
+        },
+        "organization": {
+          "$ref": "#/components/schemas/OrganizationSimpleWebhooks"
+        },
+        "sender": {
+          "$ref": "#/components/schemas/SimpleUser"
+        }
+      }
+    },
     "WebhookCommitCommentCreated": {
       "title": "commit_comment created event",
       "required": [
@@ -310330,6 +310819,43 @@
         }
       ]
     },
+    "WebhookCodeScanningAnalysisCompletedCodeScanningAnalysis": {
+      "description": "The completed SARIF upload processing operation.",
+      "discriminator": {
+        "propertyName": "conclusion",
+        "mapping": {
+          "success": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisOneOf1Variant",
+          "failure": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisOneOf2Variant"
+        }
+      },
+      "x-client-original-tagged-union": {
+        "description": "The completed SARIF upload processing operation.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisOneOf2"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "conclusion",
+          "mapping": {
+            "success": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisOneOf1",
+            "failure": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisOneOf2"
+          }
+        }
+      },
+      "type": "object",
+      "properties": {
+        "conclusion": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "conclusion"
+      ]
+    },
     "WebhookForkForkee": {
       "required": [
         "id",
@@ -314296,6 +314822,80 @@
         }
       },
       "description": "Groups of organization members that gives permissions on specified repositories."
+    },
+    "WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisAllOf1": {
+      "required": [
+        "conclusion",
+        "sarif_id",
+        "ref",
+        "commit_sha"
+      ],
+      "type": "object",
+      "properties": {
+        "conclusion": {
+          "$ref": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisConclusion"
+        },
+        "sarif_id": {
+          "type": "string",
+          "description": "The identifier of the uploaded SARIF file. Together with \u0060repository.id\u0060, this value identifies the upload.",
+          "format": "uuid",
+          "example": "4f8c4b72-21de-4d98-a425-2d825750d4fa"
+        },
+        "ref": {
+          "type": "string",
+          "description": "The full Git reference of the code analyzed by the uploaded SARIF file.",
+          "example": "refs/heads/main"
+        },
+        "commit_sha": {
+          "type": "string",
+          "description": "The SHA of the commit analyzed by the uploaded SARIF file.",
+          "example": "7f3a2e3fd5e1736ddf6f0da15db67c49c35a4921"
+        },
+        "tools": {
+          "uniqueItems": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisAllOf1ToolsItem"
+          },
+          "description": "The unordered set of distinct tool names in the uploaded SARIF file. If this property is omitted, the tools are unknown. An empty array indicates that the upload authoritatively contained no tools."
+        },
+        "workflow_run": {
+          "$ref": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisAllOf1WorkflowRun"
+        }
+      }
+    },
+    "WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisAllOf2SuccessfulSarifProcessing": {
+      "title": "Successful SARIF processing",
+      "required": [
+        "analyses_url"
+      ],
+      "type": "object",
+      "properties": {
+        "conclusion": {
+          "$ref": "#/components/schemas/SuccessConclusion"
+        },
+        "analyses_url": {
+          "type": "string",
+          "description": "The URL for retrieving code scanning analyses associated with the SARIF upload.",
+          "example": "https://api.github.com/repos/octo-org/octo-repo/code-scanning/analyses?sarif_id=4f8c4b72-21de-4d98-a425-2d825750d4fa",
+          "x-client-original-format": "uri"
+        }
+      }
+    },
+    "WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisAllOf2FailedSarifProcessing": {
+      "title": "Failed SARIF processing",
+      "required": [
+        "failure"
+      ],
+      "type": "object",
+      "properties": {
+        "conclusion": {
+          "$ref": "#/components/schemas/FailureConclusion"
+        },
+        "failure": {
+          "$ref": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisAllOf2FailedSarifProcessingFailure"
+        }
+      }
     },
     "WebhookForkForkeeRepository": {
       "title": "Repository",
@@ -341563,6 +342163,61 @@
         }
       },
       "nullable": true
+    },
+    "WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisAllOf1ToolsItem": {
+      "required": [
+        "name"
+      ],
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of a tool represented in the uploaded SARIF file.",
+          "example": "CodeQL"
+        }
+      }
+    },
+    "WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisAllOf1WorkflowRun": {
+      "required": [
+        "id",
+        "run_attempt",
+        "workflow_id"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "The identifier of the workflow run.",
+          "format": "int64",
+          "example": 18004209123
+        },
+        "run_attempt": {
+          "type": "integer",
+          "description": "The attempt number of the workflow run.",
+          "example": 2
+        },
+        "workflow_id": {
+          "type": "integer",
+          "description": "The identifier of the workflow definition. This can be \u0060null\u0060 if the workflow run is no longer available when the event is processed.",
+          "nullable": true,
+          "example": 161335
+        }
+      },
+      "description": "Information about the workflow run that uploaded the SARIF file. This property is omitted for uploads that did not originate from GitHub Actions."
+    },
+    "WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisAllOf2FailedSarifProcessingFailure": {
+      "type": "object",
+      "properties": {
+        "errors": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Sanitized error messages associated with the failed SARIF processing operation."
+        }
+      },
+      "description": "Information about why processing failed."
     },
     "WebhookForkForkeeRepositoryLicense": {
       "title": "License",
@@ -450192,6 +450847,28 @@
       ],
       "type": "string"
     },
+    "WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisConclusion": {
+      "enum": [
+        "success",
+        "failure"
+      ],
+      "type": "string",
+      "description": "The result of processing the uploaded SARIF file.",
+      "x-ms-enum": {
+        "name": "WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisConclusion",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "success",
+            "name": "Success"
+          },
+          {
+            "value": "failure",
+            "name": "Failure"
+          }
+        ]
+      }
+    },
     "WebhookForkForkeeFork": {
       "enum": [
         true
@@ -450902,6 +451579,38 @@
           {
             "value": "secret",
             "name": "Secret"
+          }
+        ]
+      }
+    },
+    "SuccessConclusion": {
+      "enum": [
+        "success"
+      ],
+      "type": "string",
+      "x-ms-enum": {
+        "name": "SuccessConclusion",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "success",
+            "name": "Success"
+          }
+        ]
+      }
+    },
+    "FailureConclusion": {
+      "enum": [
+        "failure"
+      ],
+      "type": "string",
+      "x-ms-enum": {
+        "name": "FailureConclusion",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "failure",
+            "name": "Failure"
           }
         ]
       }
@@ -499826,6 +500535,125 @@
         ]
       }
     },
+    "WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisOneOf1": {
+      "type": "object",
+      "properties": {
+        "conclusion": {
+          "enum": [
+            "success"
+          ],
+          "type": "string",
+          "x-ms-enum": {
+            "name": "Conclusion",
+            "modelAsString": false,
+            "values": [
+              {
+                "value": "success",
+                "name": "Success"
+              }
+            ]
+          }
+        },
+        "analyses_url": {
+          "type": "string",
+          "description": "The URL for retrieving code scanning analyses associated with the SARIF upload.",
+          "example": "https://api.github.com/repos/octo-org/octo-repo/code-scanning/analyses?sarif_id=4f8c4b72-21de-4d98-a425-2d825750d4fa",
+          "x-client-original-format": "uri"
+        },
+        "sarif_id": {
+          "type": "string",
+          "description": "The identifier of the uploaded SARIF file. Together with \u0060repository.id\u0060, this value identifies the upload.",
+          "format": "uuid",
+          "example": "4f8c4b72-21de-4d98-a425-2d825750d4fa"
+        },
+        "ref": {
+          "type": "string",
+          "description": "The full Git reference of the code analyzed by the uploaded SARIF file.",
+          "example": "refs/heads/main"
+        },
+        "commit_sha": {
+          "type": "string",
+          "description": "The SHA of the commit analyzed by the uploaded SARIF file.",
+          "example": "7f3a2e3fd5e1736ddf6f0da15db67c49c35a4921"
+        },
+        "tools": {
+          "uniqueItems": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisAllOf1ToolsItem"
+          },
+          "description": "The unordered set of distinct tool names in the uploaded SARIF file. If this property is omitted, the tools are unknown. An empty array indicates that the upload authoritatively contained no tools."
+        },
+        "workflow_run": {
+          "$ref": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisAllOf1WorkflowRun"
+        }
+      },
+      "required": [
+        "analyses_url",
+        "conclusion",
+        "sarif_id",
+        "ref",
+        "commit_sha"
+      ]
+    },
+    "WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisOneOf2": {
+      "type": "object",
+      "properties": {
+        "conclusion": {
+          "enum": [
+            "failure"
+          ],
+          "type": "string",
+          "x-ms-enum": {
+            "name": "Conclusion",
+            "modelAsString": false,
+            "values": [
+              {
+                "value": "failure",
+                "name": "Failure"
+              }
+            ]
+          }
+        },
+        "failure": {
+          "$ref": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisAllOf2FailedSarifProcessingFailure"
+        },
+        "sarif_id": {
+          "type": "string",
+          "description": "The identifier of the uploaded SARIF file. Together with \u0060repository.id\u0060, this value identifies the upload.",
+          "format": "uuid",
+          "example": "4f8c4b72-21de-4d98-a425-2d825750d4fa"
+        },
+        "ref": {
+          "type": "string",
+          "description": "The full Git reference of the code analyzed by the uploaded SARIF file.",
+          "example": "refs/heads/main"
+        },
+        "commit_sha": {
+          "type": "string",
+          "description": "The SHA of the commit analyzed by the uploaded SARIF file.",
+          "example": "7f3a2e3fd5e1736ddf6f0da15db67c49c35a4921"
+        },
+        "tools": {
+          "uniqueItems": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisAllOf1ToolsItem"
+          },
+          "description": "The unordered set of distinct tool names in the uploaded SARIF file. If this property is omitted, the tools are unknown. An empty array indicates that the upload authoritatively contained no tools."
+        },
+        "workflow_run": {
+          "$ref": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisAllOf1WorkflowRun"
+        }
+      },
+      "required": [
+        "failure",
+        "conclusion",
+        "sarif_id",
+        "ref",
+        "commit_sha"
+      ]
+    },
     "ChecksCreateRequestOneOf1Branch": {
       "type": "object",
       "properties": {
@@ -499962,6 +500790,139 @@
         "name",
         "head_sha",
         "status"
+      ]
+    },
+    "WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisOneOf1Variant": {
+      "allOf": [
+        {
+          "$ref": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysis"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "conclusion": {
+              "enum": [
+                "success"
+              ],
+              "type": "string",
+              "x-ms-enum": {
+                "name": "Conclusion",
+                "modelAsString": false,
+                "values": [
+                  {
+                    "value": "success",
+                    "name": "Success"
+                  }
+                ]
+              }
+            },
+            "analyses_url": {
+              "type": "string",
+              "description": "The URL for retrieving code scanning analyses associated with the SARIF upload.",
+              "example": "https://api.github.com/repos/octo-org/octo-repo/code-scanning/analyses?sarif_id=4f8c4b72-21de-4d98-a425-2d825750d4fa",
+              "x-client-original-format": "uri"
+            },
+            "sarif_id": {
+              "type": "string",
+              "description": "The identifier of the uploaded SARIF file. Together with \u0060repository.id\u0060, this value identifies the upload.",
+              "format": "uuid",
+              "example": "4f8c4b72-21de-4d98-a425-2d825750d4fa"
+            },
+            "ref": {
+              "type": "string",
+              "description": "The full Git reference of the code analyzed by the uploaded SARIF file.",
+              "example": "refs/heads/main"
+            },
+            "commit_sha": {
+              "type": "string",
+              "description": "The SHA of the commit analyzed by the uploaded SARIF file.",
+              "example": "7f3a2e3fd5e1736ddf6f0da15db67c49c35a4921"
+            },
+            "tools": {
+              "uniqueItems": true,
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisAllOf1ToolsItem"
+              },
+              "description": "The unordered set of distinct tool names in the uploaded SARIF file. If this property is omitted, the tools are unknown. An empty array indicates that the upload authoritatively contained no tools."
+            },
+            "workflow_run": {
+              "$ref": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisAllOf1WorkflowRun"
+            }
+          },
+          "required": [
+            "analyses_url",
+            "conclusion",
+            "sarif_id",
+            "ref",
+            "commit_sha"
+          ]
+        }
+      ]
+    },
+    "WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisOneOf2Variant": {
+      "allOf": [
+        {
+          "$ref": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysis"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "conclusion": {
+              "enum": [
+                "failure"
+              ],
+              "type": "string",
+              "x-ms-enum": {
+                "name": "Conclusion",
+                "modelAsString": false,
+                "values": [
+                  {
+                    "value": "failure",
+                    "name": "Failure"
+                  }
+                ]
+              }
+            },
+            "failure": {
+              "$ref": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisAllOf2FailedSarifProcessingFailure"
+            },
+            "sarif_id": {
+              "type": "string",
+              "description": "The identifier of the uploaded SARIF file. Together with \u0060repository.id\u0060, this value identifies the upload.",
+              "format": "uuid",
+              "example": "4f8c4b72-21de-4d98-a425-2d825750d4fa"
+            },
+            "ref": {
+              "type": "string",
+              "description": "The full Git reference of the code analyzed by the uploaded SARIF file.",
+              "example": "refs/heads/main"
+            },
+            "commit_sha": {
+              "type": "string",
+              "description": "The SHA of the commit analyzed by the uploaded SARIF file.",
+              "example": "7f3a2e3fd5e1736ddf6f0da15db67c49c35a4921"
+            },
+            "tools": {
+              "uniqueItems": true,
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisAllOf1ToolsItem"
+              },
+              "description": "The unordered set of distinct tool names in the uploaded SARIF file. If this property is omitted, the tools are unknown. An empty array indicates that the upload authoritatively contained no tools."
+            },
+            "workflow_run": {
+              "$ref": "#/components/schemas/WebhookCodeScanningAnalysisCompletedCodeScanningAnalysisAllOf1WorkflowRun"
+            }
+          },
+          "required": [
+            "failure",
+            "conclusion",
+            "sarif_id",
+            "ref",
+            "commit_sha"
+          ]
+        }
       ]
     }
   }

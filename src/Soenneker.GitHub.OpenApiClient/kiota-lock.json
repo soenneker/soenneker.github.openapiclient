@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "B2D99EAB673A8EE703B2B29A1D5DC4C863834404289B92C750766E8C13E3E0AC5CD22413A09328B9B945618C199184A2FE6630055AF4BC2B7B5C7B5E252EF436",
+  "descriptionHash": "053EEA5A6462D4DD7B8E85049A856AE26AEBB5C74384887CD4900689369C78311CD06D038A8D69A49C8B946EC5515B87B3F611A674316E96709044F6D9FD8D46",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "GitHubOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.GitHub.OpenApiClient",
