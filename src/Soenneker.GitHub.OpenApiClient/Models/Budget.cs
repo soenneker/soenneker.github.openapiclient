@@ -22,6 +22,8 @@ namespace Soenneker.GitHub.OpenApiClient.Models
             else if (parseNode.GetChildNode("budget_alerting") is { } nullNodeBudgetAlerting && nullNodeBudgetAlerting.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BudgetAlerting = null;
             if (parseNode.GetChildNode("budget_amount") is null) { _explicitNullValueBudgetAmount = default!; _explicitNullProperties?.Remove("budget_amount"); }
             else if (parseNode.GetChildNode("budget_amount") is { } nullNodeBudgetAmount && nullNodeBudgetAmount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BudgetAmount = null;
+            if (parseNode.GetChildNode("budget_entity_id") is null) { _explicitNullValueBudgetEntityId = default!; _explicitNullProperties?.Remove("budget_entity_id"); }
+            else if (parseNode.GetChildNode("budget_entity_id") is { } nullNodeBudgetEntityId && nullNodeBudgetEntityId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BudgetEntityId = null;
             if (parseNode.GetChildNode("budget_entity_name") is null) { _explicitNullValueBudgetEntityName = default!; _explicitNullProperties?.Remove("budget_entity_name"); }
             else if (parseNode.GetChildNode("budget_entity_name") is { } nullNodeBudgetEntityName && nullNodeBudgetEntityName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BudgetEntityName = null;
             if (parseNode.GetChildNode("budget_product_sku") is null) { _explicitNullValueBudgetProductSku = default!; _explicitNullProperties?.Remove("budget_product_sku"); }
@@ -59,6 +61,16 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         /// <summary>The budget amount limit in whole dollars. For license-based products, this represents the number of licenses.</summary>
         public int? BudgetAmount { get => _explicitNullValueBudgetAmount; set { _explicitNullValueBudgetAmount = value; AdditionalData?.Remove("budget_amount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("budget_amount"); else _explicitNullProperties?.Remove("budget_amount"); } }
         private int? _explicitNullValueBudgetAmount = default!;
+        /// <summary>The cost center UUID. When available, this field is returned by the enterprise budgets list endpoint for `cost_center` and `multi_user_cost_center` budgets.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? BudgetEntityId { get => _explicitNullValueBudgetEntityId; set { _explicitNullValueBudgetEntityId = value; AdditionalData?.Remove("budget_entity_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("budget_entity_id"); else _explicitNullProperties?.Remove("budget_entity_id"); } }
+        private string? _explicitNullValueBudgetEntityId = default!;
+#nullable restore
+#else
+        public string BudgetEntityId { get => _explicitNullValueBudgetEntityId; set { _explicitNullValueBudgetEntityId = value; AdditionalData?.Remove("budget_entity_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("budget_entity_id"); else _explicitNullProperties?.Remove("budget_entity_id"); } }
+        private string _explicitNullValueBudgetEntityId = default!;
+#endif
         /// <summary>The name of the entity for the budget (enterprise does not require a name).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -147,10 +159,11 @@ namespace Soenneker.GitHub.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
                 { "budget_alerting", n => { BudgetAlerting = n.GetObjectValue<global::Soenneker.GitHub.OpenApiClient.Models.BudgetBudgetAlerting>(global::Soenneker.GitHub.OpenApiClient.Models.BudgetBudgetAlerting.CreateFromDiscriminatorValue); } },
                 { "budget_amount", n => { BudgetAmount = n.GetIntValue(); } },
+                { "budget_entity_id", n => { BudgetEntityId = n.GetStringValue(); } },
                 { "budget_entity_name", n => { BudgetEntityName = n.GetStringValue(); } },
                 { "budget_product_sku", n => { BudgetProductSku = n.GetStringValue(); } },
                 { "budget_scope", n => { var parsed = n.GetEnumValue<global::Soenneker.GitHub.OpenApiClient.Models.BudgetBudgetScope>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueBudgetScope = default; _explicitNullProperties?.Remove("budget_scope"); AdditionalData["budget_scope"] = unknown; } else { BudgetScope = parsed; AdditionalData.Remove("budget_scope"); } } },
@@ -172,6 +185,7 @@ namespace Soenneker.GitHub.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.GitHub.OpenApiClient.Models.BudgetBudgetAlerting>("budget_alerting", BudgetAlerting);
             writer.WriteIntValue("budget_amount", BudgetAmount);
+            writer.WriteStringValue("budget_entity_id", BudgetEntityId);
             writer.WriteStringValue("budget_entity_name", BudgetEntityName);
             writer.WriteStringValue("budget_product_sku", BudgetProductSku);
             writer.WriteEnumValue<global::Soenneker.GitHub.OpenApiClient.Models.BudgetBudgetScope>("budget_scope", BudgetScope);

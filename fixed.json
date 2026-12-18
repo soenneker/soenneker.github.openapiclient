@@ -5053,12 +5053,17 @@
           "apps"
         ],
         "summary": "Get the authenticated app",
-        "description": "Returns the GitHub App associated with the authentication credentials used. To see how many app installations are associated with this GitHub App, see the \u0060installations_count\u0060 in the response. For more details about your app\u0027s installations, see the \u0022[List installations for the authenticated app](https://docs.github.com/rest/apps/apps#list-installations-for-the-authenticated-app)\u0022 endpoint.\n\nYou must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.",
+        "description": "Returns the GitHub App associated with the authentication credentials used. To see how many app installations are associated with this GitHub App, see the \u0060installations_count\u0060 in the response. For more details about your app\u0027s installations, see the \u0022[List installations for the authenticated app](https://docs.github.com/rest/apps/apps#list-installations-for-the-authenticated-app)\u0022 endpoint.\n\nTo access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the \u0060client_id\u0060 query parameter.",
         "externalDocs": {
           "description": "API method documentation",
           "url": "https://docs.github.com/rest/apps/apps#get-the-authenticated-app"
         },
         "operationId": "AppsGetAuthenticated",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/federated-client-id"
+          }
+        ],
         "responses": {
           "200": {
             "description": "Response",
@@ -5074,6 +5079,12 @@
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/requires_authentication"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
           }
         },
         "x-github": {
@@ -5642,7 +5653,7 @@
           "apps"
         ],
         "summary": "Create an installation access token for an app",
-        "description": "Creates an installation access token that enables a GitHub App to make authenticated API requests for the app\u0027s installation on an organization or individual account. Installation tokens expire one hour from the time you create them. Using an expired token produces a status code of \u0060401 - Unauthorized\u0060, and requires creating a new installation token. By default the installation token has access to all repositories that the installation can access.\n\n\u003E [!NOTE]\n\u003E Starting April 27, 2026, GitHub began a staged rollout of a stateless format (\u0060ghs_APPID_JWT\u0060) to all newly minted GitHub App installation tokens, making them more performant and improving the reliability of our API surface. If your application expects or relies on installation tokens being exactly 40 characters long, it may not handle this new token format correctly. You can now validate your apps and workflows using a temporary request header that lets you enable the token format on demand. For more information about the temporary header, see [the GitHub blog](https://github.blog/changelog/2026-05-15-github-app-installation-tokens-per-request-override-header).\n\nOptionally, you can use the \u0060repositories\u0060 or \u0060repository_ids\u0060 body parameters to specify individual repositories that the installation access token can access. If you don\u0027t use \u0060repositories\u0060 or \u0060repository_ids\u0060 to grant access to specific repositories, the installation access token will have access to all repositories that the installation was granted access to. The installation access token cannot be granted access to repositories that the installation was not granted access to. Up to 500 repositories can be listed in this manner.\n\nOptionally, use the \u0060permissions\u0060 body parameter to specify the permissions that the installation access token should have. If \u0060permissions\u0060 is not specified, the installation access token will have all of the permissions that were granted to the app. The installation access token cannot be granted permissions that the app was not granted.\n\nYou must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.",
+        "description": "Creates an installation access token that enables a GitHub App to make authenticated API requests for the app\u0027s installation on an organization or individual account. Installation tokens expire one hour from the time you create them. Using an expired token produces a status code of \u0060401 - Unauthorized\u0060, and requires creating a new installation token. By default the installation token has access to all repositories that the installation can access.\n\n\u003E [!NOTE]\n\u003E Starting April 27, 2026, GitHub began a staged rollout of a stateless format (\u0060ghs_APPID_JWT\u0060) to all newly minted GitHub App installation tokens, making them more performant and improving the reliability of our API surface. If your application expects or relies on installation tokens being exactly 40 characters long, it may not handle this new token format correctly. You can now validate your apps and workflows using a temporary request header that lets you enable the token format on demand. For more information about the temporary header, see [the GitHub blog](https://github.blog/changelog/2026-05-15-github-app-installation-tokens-per-request-override-header).\n\nOptionally, you can use the \u0060repositories\u0060 or \u0060repository_ids\u0060 body parameters to specify individual repositories that the installation access token can access. If you don\u0027t use \u0060repositories\u0060 or \u0060repository_ids\u0060 to grant access to specific repositories, the installation access token will have access to all repositories that the installation was granted access to. The installation access token cannot be granted access to repositories that the installation was not granted access to. Up to 500 repositories can be listed in this manner.\n\nOptionally, use the \u0060permissions\u0060 body parameter to specify the permissions that the installation access token should have. If \u0060permissions\u0060 is not specified, the installation access token will have all of the permissions that were granted to the app. The installation access token cannot be granted permissions that the app was not granted.\n\nTo access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the \u0060client_id\u0060 query parameter.",
         "externalDocs": {
           "description": "API method documentation",
           "url": "https://docs.github.com/rest/apps/apps#create-an-installation-access-token-for-an-app"
@@ -5663,6 +5674,9 @@
                 "value": 1
               }
             }
+          },
+          {
+            "$ref": "#/components/parameters/federated-client-id"
           }
         ],
         "requestBody": {
@@ -5714,6 +5728,9 @@
           },
           "422": {
             "$ref": "#/components/responses/validation_failed"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
           },
           "200": {
             "description": "Response",
@@ -29651,7 +29668,7 @@
           "apps"
         ],
         "summary": "Get an organization installation for the authenticated app",
-        "description": "Enables an authenticated GitHub App to find the organization\u0027s installation information.\n\nYou must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.",
+        "description": "Enables an authenticated GitHub App to find the organization\u0027s installation information.\n\nTo access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the \u0060client_id\u0060 query parameter.",
         "externalDocs": {
           "description": "API method documentation",
           "url": "https://docs.github.com/rest/apps/apps#get-an-organization-installation-for-the-authenticated-app"
@@ -29666,6 +29683,9 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/federated-client-id"
           }
         ],
         "responses": {
@@ -29683,6 +29703,12 @@
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/requires_authentication"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
           }
         },
         "x-github": {
@@ -31671,6 +31697,9 @@
           },
           "403": {
             "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/conflict"
           }
         },
         "x-github": {
@@ -37258,7 +37287,7 @@
           "repos"
         ],
         "summary": "List organization repositories",
-        "description": "Lists repositories for the specified organization.\n\n\u003E [!NOTE]\n\u003E In order to see the \u0060security_and_analysis\u0060 block for a repository you must have admin permissions for the repository or be an owner or security manager for the organization that owns the repository. For more information, see \u0022[Managing security managers in your organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization).\u0022",
+        "description": "Lists repositories for the specified organization.\n\n\u003E [!NOTE]\n\u003E In order to see the \u0060security_and_analysis\u0060 block for a repository you must have admin permissions for the repository or be an owner or security manager for the organization that owns the repository. For more information, see \u0022[Managing security managers in your organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization).\u0022\n\nOn this endpoint, the \u0022Organization administration\u0022 organization permission (read)\nalso grants access to the \u0060security_and_analysis\u0060 block for repositories accessible to the token.\nThis organization permission does not grant access to the setting on the single-repository endpoint.\nFor permission details, see \u0022[Get a repository](https://docs.github.com/rest/repos/repos#get-a-repository).\u0022",
         "externalDocs": {
           "description": "API method documentation",
           "url": "https://docs.github.com/rest/repos/repos#list-organization-repositories"
@@ -41442,7 +41471,7 @@
           "repos"
         ],
         "summary": "Get a repository",
-        "description": "The \u0060parent\u0060 and \u0060source\u0060 objects are present when the repository is a fork. \u0060parent\u0060 is the repository this repository was forked from, \u0060source\u0060 is the ultimate source for the network.\n\nWhen present and non-empty, \u0060temp_clone_token\u0060 is a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs.\n\n\u003E [!NOTE]\n\u003E - In order to see the \u0060security_and_analysis\u0060 block for a repository you must have admin permissions for the repository or be an owner or security manager for the organization that owns the repository. For more information, see \u0022[Managing security managers in your organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization).\u0022\n\u003E - To view merge-related settings, you must have the \u0060contents:read\u0060 and \u0060contents:write\u0060 permissions.",
+        "description": "The \u0060parent\u0060 and \u0060source\u0060 objects are present when the repository is a fork. \u0060parent\u0060 is the repository this repository was forked from, \u0060source\u0060 is the ultimate source for the network.\n\nWhen present and non-empty, \u0060temp_clone_token\u0060 is a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs.\n\n\u003E [!NOTE]\n\u003E - In order to see the \u0060security_and_analysis\u0060 block for a repository you must have admin permissions for the repository or be an owner or security manager for the organization that owns the repository. For more information, see \u0022[Managing security managers in your organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization).\u0022\n\u003E - For GitHub Apps and fine-grained personal access tokens, the \u0022Administration\u0022 repository permission (read) grants access to these settings. User tokens also require the user to have access to the repository\u0027s security settings. The \u0022Code scanning alerts\u0022 permission alone does not grant access.\n\u003E - To view merge-related settings, you must have the \u0060contents:read\u0060 and \u0060contents:write\u0060 permissions.",
         "externalDocs": {
           "description": "API method documentation",
           "url": "https://docs.github.com/rest/repos/repos#get-a-repository"
@@ -67595,7 +67624,7 @@
           "apps"
         ],
         "summary": "Get a repository installation for the authenticated app",
-        "description": "Enables an authenticated GitHub App to find the repository\u0027s installation information. The installation\u0027s account type will be either an organization or a user account, depending which account the repository belongs to.\n\nYou must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.",
+        "description": "Enables an authenticated GitHub App to find the repository\u0027s installation information. The installation\u0027s account type will be either an organization or a user account, depending which account the repository belongs to.\n\nTo access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the \u0060client_id\u0060 query parameter.",
         "externalDocs": {
           "description": "API method documentation",
           "url": "https://docs.github.com/rest/apps/apps#get-a-repository-installation-for-the-authenticated-app"
@@ -67619,6 +67648,9 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/federated-client-id"
           }
         ],
         "responses": {
@@ -67640,8 +67672,14 @@
           "301": {
             "$ref": "#/components/responses/moved_permanently"
           },
+          "401": {
+            "$ref": "#/components/responses/requires_authentication"
+          },
           "404": {
             "$ref": "#/components/responses/not_found"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
           }
         },
         "x-github": {
@@ -99579,7 +99617,7 @@
           "apps"
         ],
         "summary": "Get a user installation for the authenticated app",
-        "description": "Enables an authenticated GitHub App to find the user\u2019s installation information.\n\nYou must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.",
+        "description": "Enables an authenticated GitHub App to find the user\u2019s installation information.\n\nTo access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the \u0060client_id\u0060 query parameter.",
         "externalDocs": {
           "description": "API method documentation",
           "url": "https://docs.github.com/rest/apps/apps#get-a-user-installation-for-the-authenticated-app"
@@ -99594,6 +99632,9 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/federated-client-id"
           }
         ],
         "responses": {
@@ -99611,6 +99652,12 @@
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/requires_authentication"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
           }
         },
         "x-github": {
@@ -109151,6 +109198,11 @@
             "description": "The name of the entity for the budget (enterprise does not require a name).",
             "example": "octocat/hello-world"
           },
+          "budget_entity_id": {
+            "type": "string",
+            "description": "The cost center UUID. When available, this field is returned by the enterprise budgets list endpoint for \u0060cost_center\u0060 and \u0060multi_user_cost_center\u0060 budgets.",
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          },
           "user": {
             "type": "string",
             "description": "The user login when the budget is scoped to a single user (\u0060user\u0060 scope).",
@@ -109248,6 +109300,11 @@
             "type": "string",
             "description": "The name of the entity to apply the budget to",
             "example": "octocat/hello-world"
+          },
+          "budget_entity_id": {
+            "type": "string",
+            "description": "The cost center UUID. When available, this field is returned by the enterprise get-budget endpoint for \u0060cost_center\u0060 and \u0060multi_user_cost_center\u0060 budgets.",
+            "example": "550e8400-e29b-41d4-a716-446655440000"
           },
           "user": {
             "type": "string",
@@ -230907,6 +230964,19 @@
           "type": "string"
         }
       },
+      "federated-client-id": {
+        "name": "client_id",
+        "in": "query",
+        "description": "The client ID of the GitHub App. Required when authenticating with a federated credential instead of a JWT.",
+        "schema": {
+          "type": "string"
+        },
+        "examples": {
+          "default": {
+            "value": "Iv1.8a61f9b3a7aba766"
+          }
+        }
+      },
       "per-page": {
         "name": "per_page",
         "in": "query",
@@ -309035,12 +309105,12 @@
         },
         "started_at": {
           "type": "string",
-          "description": "The time that the alert was resolved in ISO 8601 format: \u0060YYYY-MM-DDTHH:MM:SSZ\u0060.",
+          "description": "The time that the scan started in ISO 8601 format: \u0060YYYY-MM-DDTHH:MM:SSZ\u0060.",
           "format": "date-time"
         },
         "completed_at": {
           "type": "string",
-          "description": "The time that the alert was resolved in ISO 8601 format: \u0060YYYY-MM-DDTHH:MM:SSZ\u0060.",
+          "description": "The time that the scan completed in ISO 8601 format: \u0060YYYY-MM-DDTHH:MM:SSZ\u0060.",
           "format": "date-time"
         },
         "secret_types": {
@@ -450465,7 +450535,8 @@
       "enum": [
         "backfill",
         "custom-pattern-backfill",
-        "pattern-version-backfill"
+        "pattern-version-backfill",
+        "generic-secrets-backfill"
       ],
       "type": "string",
       "description": "What type of scan was completed",
@@ -450484,6 +450555,10 @@
           {
             "value": "pattern-version-backfill",
             "name": "PatternVersionBackfill"
+          },
+          {
+            "value": "generic-secrets-backfill",
+            "name": "GenericSecretsBackfill"
           }
         ]
       }
@@ -450494,7 +450569,8 @@
         "issues",
         "pull-requests",
         "discussions",
-        "wiki"
+        "wiki",
+        "mixed"
       ],
       "type": "string",
       "description": "What type of content was scanned",
@@ -450521,6 +450597,10 @@
           {
             "value": "wiki",
             "name": "Wiki"
+          },
+          {
+            "value": "mixed",
+            "name": "Mixed"
           }
         ]
       }
